@@ -51,7 +51,7 @@ export function ListView({ route }: { route: Route }) {
       <input style={{ marginLeft: 'auto', border: '1px solid #c9c9c9', borderRadius: 4, padding: '5px 8px', width: 240 }} placeholder="Search this list..." value={q} onChange={(e) => setQ(e.target.value)} /></div>
     <table className="mm-table"><thead><tr><th style={{ width: 36 }}></th>{view.columns.map((c: string) => (<th key={c} style={{ cursor: 'pointer' }} onClick={() => setSort([c, sort[0] === c ? -sort[1] : 1])}>{label(obj, c)} {sort[0] === c ? (sort[1] > 0 ? '↑' : '↓') : ''}</th>))}</tr></thead>
       <tbody>{rows.map((r, i) => (<tr key={r.Id}><td style={{ color: '#706e6b' }}>{i + 1}</td>{view.columns.map((c: string, k: number) => (<td key={c}>{k === 0
-        ? <span className="mm-link" onClick={() => go(`/r/${obj}/${r.Id}`)}>{r.Name}</span> : <Val s={s} obj={obj} r={r} f={c} />}</td>))}</tr>))}</tbody></table>
+        ? <span className="mm-link" data-guide={`row-${r.Id}`} onClick={() => go(`/r/${obj}/${r.Id}`)}>{r.Name}</span> : <Val s={s} obj={obj} r={r} f={c} />}</td>))}</tr>))}</tbody></table>
     <div style={{ height: 12 }} /></div></div>);
 }
 
@@ -80,7 +80,7 @@ function Field({ obj, r, f }: { obj: Obj; r: Rec; f: string }) {
       : <input autoFocus type="date" value={v ?? ''} onChange={(e) => setV(e.target.value)} />}
     <div style={{ marginTop: 6, display: 'flex', gap: 6 }}><button className="mm-btn" onClick={() => { setEd(false); setV(r[f] ?? ''); }}>Cancel</button><button className="mm-btn brand" onClick={save}>Save</button></div></div>);
   return (<div className="mm-fld"><label>{label(obj, f)}{f.startsWith('Conflict') && <Icon n="info" cls="" />}</label><div className="v"><Val s={s} obj={obj} r={r} f={f} /></div>
-    <button className="pen" title={`Edit ${label(obj, f)}`} onClick={() => {
+    <button className="pen" data-guide={`edit-${f}`} title={`Edit ${label(obj, f)}`} onClick={() => {
       if (kind) { setV(r[f] ?? ''); setEd(true); }
       else act.toast({ kind: 'info', title: 'Read-only in this sandbox', body: 'You can edit the conflict fields, picklists and lead status. Everything else is view-only.' });
     }}><Icon n="edit" /></button></div>);
@@ -143,12 +143,12 @@ export function ReportsHome() {
   const { s, act } = useStore();
   const reps = [...s.world.reports.map((r: any) => ({ id: 'engagements', name: r.name })), ...(s.flags.reportSaved ? [{ id: 'conflict', name: 'Conflict Review by Relationship Owner' }] : [])];
   return (<div className="mm-page"><div className="mm-card"><div className="mm-ph"><Std n="report" size={34} /><div><div className="eyebrow">Reports</div><h1>Private Wealth</h1></div>
-    <div style={{ marginLeft: 'auto' }}><button className="mm-btn brand" onClick={() => {
+    <div style={{ marginLeft: 'auto' }}><button className="mm-btn brand" data-guide="new-report" onClick={() => {
       if (!s.flags.pageHasConflicts) return act.toast({ kind: 'warning', title: 'Dana\'s report needs the conflict fields', body: 'Finish Mission 1 first.' });
       go('/cut/report');
     }}>New Report</button></div></div>
     <table className="mm-table"><thead><tr><th>Report Name</th><th>Folder</th><th>Created By</th></tr></thead><tbody>
-      {reps.map((r) => <tr key={r.id}><td><span className="mm-link" onClick={() => go(`/report/${r.id}`)}>{r.name}</span></td><td>Private Wealth</td><td>Eric Dalton</td></tr>)}</tbody></table><div style={{ height: 12 }} /></div></div>);
+      {reps.map((r) => <tr key={r.id}><td><span className="mm-link" data-guide={`report-${r.id}`} onClick={() => go(`/report/${r.id}`)}>{r.name}</span></td><td>Private Wealth</td><td>Eric Dalton</td></tr>)}</tbody></table><div style={{ height: 12 }} /></div></div>);
 }
 
 export function ReportRun({ route }: { route: Route }) {

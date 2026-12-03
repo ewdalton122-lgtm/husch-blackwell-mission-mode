@@ -3,6 +3,14 @@
 An interactive replica of the Private Wealth demo org. Customers run Dana's change request themselves,
 mostly by asking Agentforce, while exploring the app freely. Nothing they do touches a real Salesforce org.
 
+## Live link
+
+**https://ewdalton122-lgtm.github.io/husch-blackwell-mission-mode/**
+
+For this customer, share: **https://ewdalton122-lgtm.github.io/husch-blackwell-mission-mode/?ref=husch-blackwell**
+(the `ref` tags their sessions in the Mission Mode Usage dashboard). The link unfurls with a Husch Blackwell × Salesforce
+preview card in email, Slack and Teams. Source: github.com/ewdalton122-lgtm/husch-blackwell-mission-mode
+
 ## What the customer sees
 
 1. **Intro card** — the premise and the four missions, plus the disclosure that this is a replica.

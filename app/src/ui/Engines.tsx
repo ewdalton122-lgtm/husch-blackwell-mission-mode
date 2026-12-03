@@ -4,6 +4,7 @@ import { MISSIONS } from '../data/missions';
 import { go, type Route } from '../lib/router';
 import { track } from '../lib/telemetry';
 import { Icon } from './Icon';
+import { takeMeThere } from './Guide';
 
 const BASE = import.meta.env.BASE_URL;
 const mmss = (sec: number) => `${Math.floor(sec / 60)}:${String(Math.floor(sec % 60)).padStart(2, '0')}`;
@@ -77,7 +78,7 @@ export function MissionCard() {
       {m.goals.map((x) => <div key={x.id} className={`g ${x.done(s) ? 'ok' : x === g ? 'cur' : ''}`}>{x.done(s) ? '✓' : x === g ? '▸' : '○'} <span>{x.text}</span></div>)}
       {hint && g && <div className="hint">💡 {g.hint}</div>}
       <div className="ft"><button onClick={() => setHint(!hint)}>{hint ? 'Hide hint' : 'Hint'}</button>
-        {g && <button onClick={() => { track('nudge_followed', { mission: m.id, goal: g.id, what: 'card' }); go(g.where(s)); }}>Take me there</button>}</div></div></div>);
+        {g && <button onClick={(e) => takeMeThere(e, 'card')}>Take me there</button>}</div></div></div>);
 }
 
 /* ---------------- toasts ---------------- */
@@ -85,7 +86,7 @@ export function Toasts() {
   const { s, d } = useStore();
   useEffect(() => { const t = s.toasts.map((x) => setTimeout(() => d({ t: 'dismissToast', id: x.id }), x.action ? 12000 : 6000)); return () => t.forEach(clearTimeout); }, [s.toasts]);
   return (<div className="mm-toasts" aria-live="polite">{s.toasts.map((x) => (<div key={x.id} className={`mm-toast ${x.kind}`}><Icon n={x.kind === 'success' ? 'success' : x.kind === 'warning' ? 'warning' : x.kind === 'error' ? 'error' : 'info'} cls="lg" />
-    <div><b>{x.title}</b>{x.body && <div>{x.body}</div>}{x.action && <a onClick={() => { track('nudge_followed', { what: 'toast' }); d({ t: 'nudge', followed: true }); go(x.action!.to); d({ t: 'dismissToast', id: x.id }); }}>{x.action.label} →</a>}</div>
+    <div><b>{x.title}</b>{x.body && <div>{x.body}</div>}{x.action && <a onClick={(e) => { d({ t: 'nudge', followed: true }); d({ t: 'dismissToast', id: x.id }); takeMeThere(e, 'toast'); }}>{x.action.label} →</a>}</div>
     <button className="x" onClick={() => d({ t: 'dismissToast', id: x.id })} aria-label="Close"><Icon n="close" /></button></div>))}</div>);
 }
 
@@ -102,9 +103,9 @@ export function AgentDock() {
   return (<div className="mm-afpanel" role="dialog" aria-label="Agentforce">
     <div className="hd"><Icon n="einstein" cls="lg" />Agentforce <small>sandbox guide</small><button style={{ marginLeft: 'auto', border: 0, background: 'none', cursor: 'pointer' }} onClick={() => d({ t: 'agent', open: false })} aria-label="Close"><Icon n="close" /></button></div>
     <div className="bd"><div className="mm-afmsg">Hi Eric! I'm your guide in this sandbox. Explore anything in the Private Wealth app. When you're ready, I can take you to your next mission step.</div>
-      {g && <div className="mm-afmsg"><b>Next step:</b> {g.text}<div style={{ marginTop: 6 }}><button className="mm-btn brand" onClick={() => { d({ t: 'nudge', followed: true }); track('nudge_followed', { what: 'dock' }); go(g.where(s)); }}>Take me there</button></div></div>}
+      {g && <div className="mm-afmsg"><b>Next step:</b> {g.text}<div style={{ marginTop: 6 }}><button className="mm-btn brand" onClick={(e) => { d({ t: 'nudge', followed: true }); d({ t: 'agent', open: false }); takeMeThere(e, 'dock'); }}>Take me there</button></div></div>}
       {s.agentMsgs.map((x, i) => (<div key={i} className={`mm-afmsg ${x.from === 'user' ? 'me' : ''}`}>{x.text}
-        {x.to && <div style={{ marginTop: 6 }}><button className="mm-btn brand" onClick={() => { d({ t: 'nudge', followed: true }); track('nudge_followed', { what: 'agent' }); go(x.to!); }}>{x.cta || 'Take me there'}</button></div>}</div>))}</div>
+        {x.to && <div style={{ marginTop: 6 }}><button className="mm-btn brand" onClick={(e) => { d({ t: 'nudge', followed: true }); d({ t: 'agent', open: false }); takeMeThere(e, 'agent'); }}>{x.cta || 'Take me there'}</button></div>}</div>))}</div>
     <div style={{ padding: 10, borderTop: '1px solid #eee' }}><textarea style={{ width: '100%', border: '1px solid #c9c9c9', borderRadius: 6, padding: 8, font: 'inherit', fontSize: 13 }} rows={2} placeholder="Ask the guide..." value={t}
       onChange={(e) => setT(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); reply(); } }} /><div style={{ fontSize: 11, color: '#706e6b' }}>The guide helps you navigate. Org changes happen in Setup with Agentforce.</div></div></div>);
 }
@@ -148,7 +149,8 @@ export function Finale() {
     <table className="mm-cmp"><thead><tr><th>Mission</th><th>You</th><th>Our recorded build</th></tr></thead><tbody>
       {MISSIONS.map((m, i) => <tr key={m.id}><td>{m.title}</td><td>{mmss(s.mission.times[i] ?? 0)}</td><td>{mmss(m.realSeconds)}</td></tr>)}</tbody></table>
     <p style={{ marginTop: 20 }}><b>Bring us one of your own change requests.</b> We'll build it live with your team, in your org.</p>
-    <button className="go" onClick={() => { sessionStorage.removeItem('mm_state'); location.hash = ''; location.reload(); }}>Play again</button>
+    <div style={{ display: 'flex', gap: 12 }}><button className="go" onClick={() => { sessionStorage.removeItem('mm_state'); location.hash = ''; location.reload(); }}>Play again</button>
+      <button className="go" style={{ background: 'transparent', border: '1px solid rgba(255,255,255,.3)' }} onClick={() => go('/welcome')}>Back to overview</button></div>
     <div className="fine">Recorded build times come from one continuous on-screen take in the demo org (main build 16:07, follow-up 2:38).</div>
   </div></div>);
 }

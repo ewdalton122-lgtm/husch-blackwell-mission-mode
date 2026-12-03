@@ -28,6 +28,7 @@ export function Cutscene({ id }: { id: string }) {
     setPulse(false); setTyper(false); setTyped(''); setArmed(false); lastAct.current = Date.now();
   }, [i]);
   useEffect(() => { const h = setInterval(() => { if (Date.now() - lastAct.current > 12000) setPulse(true); }, 1000); return () => clearInterval(h); }, []);
+  useEffect(() => { const f = () => setPulse(true); window.addEventListener('mm-cut-hint', f); return () => window.removeEventListener('mm-cut-hint', f); }, []);
   if (!c) return null;
 
   const finish = () => {

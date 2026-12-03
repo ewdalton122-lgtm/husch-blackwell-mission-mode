@@ -21,7 +21,7 @@ export function SideNav({ on }: { on: string }) {
     <div className={on === 'home' ? 'on' : ''} onClick={() => go('/setup/home')}>Setup Home</div>
     {['Salesforce Foundations', 'Release Updates', 'Lightning Usage'].map((x) => <div key={x} onClick={() => act.boundary(x)}>{x}</div>)}
     {TREE.map(([h, items]) => (<div key={h} style={{ padding: 0 }}><div className="hdr">{h}</div>
-      {items.map((x) => <div key={x} onClick={() => (x === 'Security' ? go('/setup/audit') : act.boundary(`Setup › ${x}`))}><Icon n="chevronright" /> {x}</div>)}</div>))}
+      {items.map((x) => <div key={x} data-guide={x === 'Security' ? 'nav-security' : undefined} onClick={() => (x === 'Security' ? go('/setup/audit') : act.boundary(`Setup › ${x}`))}><Icon n="chevronright" /> {x}</div>)}</div>))}
   </div>);
 }
 
@@ -108,7 +108,7 @@ export function SetupHome({ agent }: { agent: ReturnType<typeof useAgent> }) {
   const cur = MISSIONS[s.mission.index];
   return (<div className="mm-sn"><SideNav on="home" /><div style={{ flex: 1 }}>
     <div className="mm-welcome"><h1>Welcome, <b>Eric</b></h1><div style={{ fontSize: 16, color: '#444', marginTop: 8 }}>Activate features, monitor usage, and customize almost anything. Let's get to work.</div>
-      <div className="mm-prompt"><textarea placeholder="Describe your task or ask a question..." value={t} onChange={(e) => setT(e.target.value)} aria-label="Describe your task or ask a question"
+      <div className="mm-prompt" data-guide="setup-prompt"><textarea placeholder="Describe your task or ask a question..." value={t} onChange={(e) => setT(e.target.value)} aria-label="Describe your task or ask a question"
         onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); submit(); } }} /><button onClick={submit} title="Send"><Icon n="send" cls="lg" /></button></div>
       <div className="mm-chips">{['Access & Permissions', 'Automation & Logic', 'Objects & Fields', 'User Management'].map((c) => <span key={c} className="mm-chip">{c}</span>)}</div>
       {cur?.id === 'M1' && !s.flags.fieldsCreated && (<div style={{ marginTop: 14, fontSize: 13 }}><span className="mm-link" onClick={() => setT(PROMPT_SUGGEST)}>Not sure what to type? Use Dana's request as a starting point.</span></div>)}
@@ -128,12 +128,12 @@ function CardView({ c, onConfirm, canConfirm }: { c: Card; onConfirm?: () => voi
     <table className="mm-table"><thead><tr><th>Origin</th><th>Field Label</th><th>Field API Name</th><th>Data Type</th><th>Additional Properties</th></tr></thead><tbody>
       <tr><td><span className="mm-pill" style={{ border: '1px solid #ccc' }}>New</span></td><td>Conflict Review Status</td><td>Conflict_Review_Status__c</td><td>Picklist</td><td>Values: Not Started, In Review, Cleared, Conflict Identified (default Not Started)</td></tr>
       <tr><td><span className="mm-pill" style={{ border: '1px solid #ccc' }}>New</span></td><td>Conflict Review Date</td><td>Conflict_Review_Date__c</td><td>Date</td><td>--</td></tr></tbody></table>
-    {canConfirm && <div style={{ marginTop: 10 }}><button className="mm-btn" onClick={onConfirm}>Confirm</button></div>}</div>);
+    {canConfirm && <div style={{ marginTop: 10 }}><button className="mm-btn" data-guide="agent-confirm" onClick={onConfirm}>Confirm</button></div>}</div>);
   const ps = PS[c.set];
   return (<div className="mm-acard"><h4>Configure Existing Permission Set {pill}</h4><div style={{ fontSize: 13 }}>Permission Set: {ps.label}<div style={{ color: '#444', margin: '4px 0 8px' }}>API Name: <span className="mm-link">{ps.api}</span> · {ps.desc}</div>
     <div>Object Name: Account</div></div><table className="mm-table" style={{ marginTop: 6 }}><thead><tr><th>Field API Name</th><th>Read Access</th><th>Edit Access</th></tr></thead><tbody>
       {c.rows.map((r) => <tr key={r.field}><td>{r.field}</td><td>{r.read === 'Granting' ? '✓ Granting' : r.read}</td><td>{r.edit === 'Granting' ? '✓ Granting' : r.edit}</td></tr>)}</tbody></table>
-    {canConfirm && <div style={{ marginTop: 10, display: 'flex', gap: 6 }}><button className="mm-btn" onClick={onConfirm}>Confirm</button><button className="mm-btn">Cancel</button></div>}</div>);
+    {canConfirm && <div style={{ marginTop: 10, display: 'flex', gap: 6 }}><button className="mm-btn" data-guide="agent-confirm" onClick={onConfirm}>Confirm</button><button className="mm-btn">Cancel</button></div>}</div>);
 }
 
 export function AgentChat({ agent }: { agent: ReturnType<typeof useAgent> }) {
@@ -151,11 +151,11 @@ export function AgentChat({ agent }: { agent: ReturnType<typeof useAgent> }) {
           {m.plan && (<div className="mm-plan"><b>📋 {m.plan.title}</b><ul>{m.plan.steps.map((x) => <li key={x}>{x} <span className="pend">- PENDING</span></li>)}</ul></div>)}
           {m.html && <div style={{ marginTop: 6 }} dangerouslySetInnerHTML={{ __html: m.html }} />}
           {m.cards?.map((c, k) => <CardView key={k} c={c} canConfirm={!!m.confirm && k === (m.cards!.length - 1)} onConfirm={() => agent.confirm(m.confirm!)} />)}
-          {m.recs && i === lastIdx && (<div className="mm-recs"><div style={{ color: '#3e3e3c', cursor: 'default' }}>Recommendations</div>{m.recs.map((r) => <div key={r.label} onClick={() => agent.send(r.reply)}>➤ {r.label}</div>)}</div>)}
+          {m.recs && i === lastIdx && (<div className="mm-recs"><div style={{ color: '#3e3e3c', cursor: 'default' }}>Recommendations</div>{m.recs.map((r, k) => <div key={r.label} data-guide={k === 0 ? 'agent-rec' : undefined} onClick={() => agent.send(r.reply)}>➤ {r.label}</div>)}</div>)}
         </div></div>))}
       {agent.busy && (<div className="mm-bub"><div className="av a"><Icon n="einstein" /></div><div className="thinking"><span className="mm-dots" /> Agent is thinking</div></div>)}
       <div ref={end} /></div>
-    <div className="mm-chatin"><div className="box"><textarea placeholder="Describe your task or ask a question..." value={t} onChange={(e) => setT(e.target.value)} aria-label="Chat message input"
+    <div className="mm-chatin"><div className="box" data-guide="agent-input"><textarea placeholder="Describe your task or ask a question..." value={t} onChange={(e) => setT(e.target.value)} aria-label="Chat message input"
       onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); agent.send(t); setT(''); } }} /><button className="mm-btn" style={{ border: 0, alignSelf: 'flex-end' }} onClick={() => { agent.send(t); setT(''); }}><Icon n="send" /></button></div>
       <small>This tool uses generative AI, which can produce inaccurate or harmful responses. In this sandbox, responses are replays of a real session.</small></div>
   </div>);
@@ -168,7 +168,7 @@ export function ObjectManager({ route }: { route: Route }) {
   const OBJS: [string, string, string][] = [['Account', 'Account', 'Standard Object'], ['Contact', 'Contact', 'Standard Object'], ['Opportunity', 'Engagement', 'Standard Object'], ['Lead', 'Lead', 'Standard Object']];
   if (!obj) return (<div className="mm-page"><div className="mm-card"><div className="mm-ph"><Std n="setup" size={34} /><div><div className="eyebrow">Setup</div><h1>Object Manager</h1></div>
     <div style={{ marginLeft: 'auto', display: 'flex', gap: 8 }}><button className="mm-btn" aria-disabled onClick={() => act.boundary('Schema Builder')}>Schema Builder</button><button className="mm-btn" aria-disabled onClick={() => act.boundary('Creating a custom object')}>Create</button></div></div>
-    <table className="mm-table"><thead><tr><th>Label</th><th>API Name</th><th>Type</th></tr></thead><tbody>{OBJS.map(([api, l, ty]) => <tr key={api}><td><span className="mm-link" onClick={() => go(`/setup/om/${api}`)}>{l}</span></td><td>{api}</td><td>{ty}</td></tr>)}
+    <table className="mm-table"><thead><tr><th>Label</th><th>API Name</th><th>Type</th></tr></thead><tbody>{OBJS.map(([api, l, ty]) => <tr key={api}><td><span className="mm-link" data-guide={`om-${api}`} onClick={() => go(`/setup/om/${api}`)}>{l}</span></td><td>{api}</td><td>{ty}</td></tr>)}
       {['Asset', 'Campaign', 'Case', 'Product', 'Quote'].map((x) => <tr key={x} style={{ color: '#aaa' }}><td><span onClick={() => act.boundary(`Object Manager › ${x}`)} style={{ cursor: 'pointer' }}>{x} <Icon n="lock" /></span></td><td>{x}</td><td>Not in sandbox</td></tr>)}</tbody></table><div style={{ height: 10 }} /></div></div>);
   const meta = (s.world.objects as any)[obj]; const label = OBJS.find((o) => o[0] === obj)?.[1] || obj;
   let fields = meta.fields as { label: string; api: string; type: string }[];
@@ -177,12 +177,12 @@ export function ObjectManager({ route }: { route: Route }) {
   return (<div className="mm-page"><div style={{ fontSize: 12, color: '#706e6b', margin: '4px 6px' }}><span className="mm-link" onClick={() => go('/setup/om')}>SETUP › OBJECT MANAGER</span></div>
     <div style={{ fontSize: 26, margin: '0 6px 10px', color: '#032d60', fontWeight: 700 }}>{label}</div>
     <div className="mm-card" style={{ display: 'flex', minHeight: 500 }}><div style={{ width: 230, borderRight: '1px solid #eee', padding: '10px 0', fontSize: 13 }}>
-      {left.map((x) => <div key={x} onClick={() => (x === 'Details' ? go(`/setup/om/${obj}`) : x === 'Fields & Relationships' ? go(`/setup/om/${obj}/fields`) : act.boundary(`${label} › ${x}`))}
+      {left.map((x) => <div key={x} data-guide={x === 'Fields & Relationships' ? 'om-fields' : undefined} onClick={() => (x === 'Details' ? go(`/setup/om/${obj}`) : x === 'Fields & Relationships' ? go(`/setup/om/${obj}/fields`) : act.boundary(`${label} › ${x}`))}
         style={{ padding: '9px 18px', cursor: 'pointer', fontWeight: (x === 'Fields & Relationships') === (sub === 'fields') ? 700 : 400, color: (x === 'Fields & Relationships') === (sub === 'fields') ? '#0176d3' : undefined }}>{x}</div>)}</div>
       <div style={{ flex: 1, padding: 16 }}>{sub === 'fields' ? (<><div style={{ display: 'flex', marginBottom: 10 }}><div style={{ fontSize: 18 }}>Fields & Relationships <span style={{ fontSize: 12, color: '#706e6b' }}>{fields.length} items</span></div>
         <div style={{ marginLeft: 'auto', display: 'flex', gap: 6 }}><button className="mm-btn" aria-disabled onClick={() => act.boundary('Creating fields by hand (try Agentforce instead)')}>New</button></div></div>
         <table className="mm-table"><thead><tr><th>Field Label</th><th>Field Name</th><th>Data Type</th></tr></thead><tbody>{fields.map((f) => <tr key={f.api}><td>{obj === 'Opportunity' && f.api === 'StageName'
-          ? <span className="mm-link" onClick={() => go('/cut/stage')}><b>{f.label}</b></span> : <span>{f.label}</span>}</td><td>{f.api}</td><td>{f.type}</td></tr>)}</tbody></table></>)
+          ? <span className="mm-link" data-guide="om-field-StageName" onClick={() => go('/cut/stage')}><b>{f.label}</b></span> : <span>{f.label}</span>}</td><td>{f.api}</td><td>{f.type}</td></tr>)}</tbody></table></>)
         : (<div style={{ fontSize: 13 }}><div style={{ fontSize: 18, marginBottom: 10 }}>Details</div><div>API Name: {obj}</div><div>Singular Label: {label}</div><div style={{ marginTop: 10, color: '#706e6b' }}>Object settings are view-only in this sandbox.</div></div>)}</div></div></div>);
 }
 

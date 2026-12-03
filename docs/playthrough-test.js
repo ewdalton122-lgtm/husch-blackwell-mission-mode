@@ -1,5 +1,5 @@
 // Full playthrough: all four missions, happy path, using the sandbox's own controls.
-const U = 'http://localhost:4173/hb-mission-mode/';
+const U = 'http://localhost:4175/husch-blackwell-mission-mode/';
 async page => {
   const out = [];
   const mc = async () => (await page.locator('.mm-mission').innerText()).replace(/\n+/g, ' | ').slice(0, 140);
@@ -13,7 +13,7 @@ async page => {
     await page.waitForTimeout(2600);
   };
   await page.goto(U); await page.reload(); await page.waitForTimeout(1200);
-  await page.getByRole('button', { name: /Start Mission/ }).click(); await page.waitForTimeout(700);
+  await page.getByRole('button', { name: /Enter the sandbox/ }).nth(1).click(); await page.waitForTimeout(1800);
 
   // ---- M1
   await hash('/setup/home');

@@ -16,10 +16,9 @@ function useOutside(open: boolean, close: () => void) {
 }
 
 export function HonestyBar() {
-  const [hide, setHide] = useState(false);
-  if (hide) return null;
-  return (<div className="mm-honest"><b>Interactive replica</b> of a Salesforce demo org · fictional data · Agentforce replies are replays of a real recorded session · nothing here changes a real org
-    <button onClick={() => setHide(true)}>Hide</button></div>);
+  return (<div className="mm-honest" role="note"><span className="lock"><img src={`${BASE}hb_wordmark.png`} alt="Husch Blackwell" /><span>×</span><img src={`${BASE}sf_logo.png`} alt="Salesforce" /></span>
+    <span><b>Interactive replica</b> of a Salesforce org · fictional data · Agentforce replies are replays of a real recorded session</span>
+    <button className="ovr" data-guide="overview" onClick={() => go('/welcome')} title="Back to the Mission Mode overview">← Mission Mode overview</button></div>);
 }
 
 export function GlobalHeader({ route }: { route: Route }) {
@@ -47,10 +46,10 @@ export function GlobalHeader({ route }: { route: Route }) {
         <button className="tool" title="Global Actions" onClick={() => act.boundary('Global actions (create new records)')}><Icon n="add" /></button>
         <button className="tool" title="Help" onClick={() => act.toast({ kind: 'info', title: 'Need a hand?', body: 'Open the mission card (bottom left) and click Hint.' })}><Icon n="question" /></button>
         <div ref={gRef} style={{ position: 'relative' }}>
-          <button className="tool" title="Setup" aria-haspopup onClick={() => setGear(!gear)}><Icon n="settings" /></button>
+          <button className="tool" title="Setup" data-guide="gear" aria-haspopup onClick={() => setGear(!gear)}><Icon n="settings" /></button>
           {gear && (<div className="mm-dd" style={{ right: 0, top: 38 }}>
-            <div className="it" onClick={() => { setGear(false); go('/setup/home'); }}><Icon n="settings" />Setup<span style={{ marginLeft: 'auto', color: '#706e6b', fontSize: 11 }}>for current app</span></div>
-            <div className={`it ${onRecord ? '' : 'dis'}`} onClick={() => {
+            <div className="it" data-guide="gear-setup" onClick={() => { setGear(false); go('/setup/home'); }}><Icon n="settings" />Setup<span style={{ marginLeft: 'auto', color: '#706e6b', fontSize: 11 }}>for current app</span></div>
+            <div className={`it ${onRecord ? '' : 'dis'}`} data-guide="gear-editpage" onClick={() => {
               setGear(false);
               if (!onRecord) return act.toast({ kind: 'info', title: 'Edit Page works on a record page.', body: 'Open a client entity first.' });
               if (!s.flags.fieldsCreated) return act.toast({ kind: 'warning', title: 'Nothing new to add yet', body: 'Create the conflict fields with Agentforce first.' });
@@ -97,7 +96,7 @@ export function AppNav({ route }: { route: Route }) {
         </div>)}
       </div>
       <div className="appname">Private Wealth</div>
-      {TABS.map(([lab, to, key]) => (<div key={lab} className={`tab ${cur === key ? 'on' : ''}`} onClick={() => go(to)}>{lab}<Icon n="chevrondown" /></div>))}
+      {TABS.map(([lab, to, key]) => (<div key={lab} data-guide={`tab-${lab}`} className={`tab ${cur === key ? 'on' : ''}`} onClick={() => go(to)}>{lab}<Icon n="chevrondown" /></div>))}
     </div>
   );
 }
@@ -106,11 +105,11 @@ export function SetupNav({ route }: { route: Route }) {
   const om = route.parts[1] === 'om'; const agent = route.parts[1] === 'agent'; const { s } = useStore();
   return (
     <div className="mm-nav">
-      <button className="waffle" onClick={() => go('/o/Account/list')} title="Back to Private Wealth"><Icon n="apps" cls="lg" /></button>
+      <button className="waffle" data-guide="app-back" onClick={() => go('/o/Account/list')} title="Back to Private Wealth"><Icon n="apps" cls="lg" /></button>
       <div className="appname">Setup</div>
-      <div className={`tab ${!om && !agent && route.parts[1] !== 'audit' ? 'on' : ''}`} onClick={() => go('/setup/home')}>Home</div>
-      <div className={`tab ${om ? 'on' : ''}`} onClick={() => go('/setup/om')}>Object Manager<Icon n="chevrondown" /></div>
-      {s.chat.length > 0 && (<div className={`tab ${agent ? 'on' : ''}`} onClick={() => go('/setup/agent')}><Icon n="einstein" />Setup with Agentforce</div>)}
+      <div data-guide="setup-home-tab" className={`tab ${!om && !agent && route.parts[1] !== 'audit' ? 'on' : ''}`} onClick={() => go('/setup/home')}>Home</div>
+      <div data-guide="setup-om-tab" className={`tab ${om ? 'on' : ''}`} onClick={() => go('/setup/om')}>Object Manager<Icon n="chevrondown" /></div>
+      {s.chat.length > 0 && (<div data-guide="setup-agent-tab" className={`tab ${agent ? 'on' : ''}`} onClick={() => go('/setup/agent')}><Icon n="einstein" />Setup with Agentforce</div>)}
     </div>
   );
 }
