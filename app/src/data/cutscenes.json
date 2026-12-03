@@ -1,0 +1,817 @@
+{
+ "appbuilder": {
+  "title": "Lightning App Builder",
+  "width": 1920,
+  "height": 1080,
+  "steps": [
+   {
+    "img": "cutscenes/appbuilder/00.webp",
+    "kind": "click",
+    "label": "Fields tab",
+    "hint": "Open the Fields tab",
+    "hot": {
+     "x": 136.640625,
+     "y": 120
+    },
+    "t": 350.63
+   },
+   {
+    "img": "cutscenes/appbuilder/01.webp",
+    "kind": "drag",
+    "label": "drag Field Section onto page",
+    "hint": "Drag a Field Section onto the page, under System Information",
+    "hot": {
+     "x": 145.5,
+     "y": 502.3125
+    },
+    "t": 356.7,
+    "target": {
+     "x": 740,
+     "y": 880
+    }
+   },
+   {
+    "img": "cutscenes/appbuilder/02.webp",
+    "kind": "type",
+    "label": "section label",
+    "hint": "Name the section \"Conflicts\"",
+    "hot": {
+     "x": 1757,
+     "y": 256
+    },
+    "t": 373.09,
+    "text": "Conflicts"
+   },
+   {
+    "img": "cutscenes/appbuilder/03.webp",
+    "kind": "click",
+    "label": "Add Filter",
+    "hint": "Add a visibility filter",
+    "hot": {
+     "x": 1677.75,
+     "y": 502.625
+    },
+    "t": 381.69
+   },
+   {
+    "img": "cutscenes/appbuilder/04.webp",
+    "kind": "click",
+    "label": "Advanced filter",
+    "hint": "Choose Advanced",
+    "hot": {
+     "x": 1507.640625,
+     "y": 424
+    },
+    "t": 385.68
+   },
+   {
+    "img": "cutscenes/appbuilder/05.webp",
+    "kind": "click",
+    "label": "Select field",
+    "hint": "Select the field to filter on",
+    "hot": {
+     "x": 1306.0546875,
+     "y": 498.5625
+    },
+    "t": 388.92
+   },
+   {
+    "img": "cutscenes/appbuilder/06.webp",
+    "kind": "type",
+    "label": "filter field: Record",
+    "hint": "Search for Record",
+    "hot": {
+     "x": 800,
+     "y": 427.5
+    },
+    "t": 394.04,
+    "text": "Record"
+   },
+   {
+    "img": "cutscenes/appbuilder/07.webp",
+    "kind": "click",
+    "label": "Record >",
+    "hint": "Open Record",
+    "hot": {
+     "x": 800,
+     "y": 467.1484375
+    },
+    "t": 399.67
+   },
+   {
+    "img": "cutscenes/appbuilder/08.webp",
+    "kind": "type",
+    "label": "filter field: Account Record Type",
+    "hint": "Search for Account Record Type",
+    "hot": {
+     "x": 800,
+     "y": 467.1484375
+    },
+    "t": 402.22,
+    "text": "Account Record Type"
+   },
+   {
+    "img": "cutscenes/appbuilder/09.webp",
+    "kind": "click",
+    "label": "Account Record Type >",
+    "hint": "Open Account Record Type",
+    "hot": {
+     "x": 874,
+     "y": 467.1484375
+    },
+    "t": 406.46
+   },
+   {
+    "img": "cutscenes/appbuilder/10.webp",
+    "kind": "type",
+    "label": "filter field: Name",
+    "hint": "Search for Name",
+    "hot": {
+     "x": 874,
+     "y": 467.1484375
+    },
+    "t": 408.95,
+    "text": "Name"
+   },
+   {
+    "img": "cutscenes/appbuilder/11.webp",
+    "kind": "click",
+    "label": "Name",
+    "hint": "Pick Name",
+    "hot": {
+     "x": 1040,
+     "y": 497.4453125
+    },
+    "t": 412.38
+   },
+   {
+    "img": "cutscenes/appbuilder/12.webp",
+    "kind": "click",
+    "label": "Done (field picker)",
+    "hint": "Click Done",
+    "hot": {
+     "x": 1229.8984375,
+     "y": 764.5
+    },
+    "t": 415.67
+   },
+   {
+    "img": "cutscenes/appbuilder/13.webp",
+    "kind": "click",
+    "label": "Operator",
+    "hint": "Open the operator list",
+    "hot": {
+     "x": 1428,
+     "y": 548.0625
+    },
+    "t": 420.09
+   },
+   {
+    "img": "cutscenes/appbuilder/14.webp",
+    "kind": "click",
+    "label": "Equal",
+    "hint": "Choose Equal",
+    "hot": {
+     "x": 1428,
+     "y": 623.078125
+    },
+    "t": 423.74
+   },
+   {
+    "img": "cutscenes/appbuilder/15.webp",
+    "kind": "type",
+    "label": "value: Client Entity",
+    "hint": "Type Client Entity",
+    "hot": {
+     "x": 1428,
+     "y": 619.5625
+    },
+    "t": 427.04,
+    "text": "Client Entity"
+   },
+   {
+    "img": "cutscenes/appbuilder/16.webp",
+    "kind": "click",
+    "label": "Done (filter)",
+    "hint": "Click Done",
+    "hot": {
+     "x": 1552.8984375,
+     "y": 663.5625
+    },
+    "t": 432.51
+   },
+   {
+    "img": "cutscenes/appbuilder/17.webp",
+    "kind": "type",
+    "label": "search fields: Conflict",
+    "hint": "Search the fields for Conflict",
+    "hot": {
+     "x": 122,
+     "y": 199.5
+    },
+    "t": 438.23,
+    "text": "Conflict"
+   },
+   {
+    "img": "cutscenes/appbuilder/18.webp",
+    "kind": "drag",
+    "label": "drag Conflict Review Status",
+    "hint": "Drag Conflict Review Status into the Conflicts section",
+    "hot": {
+     "x": 145.5,
+     "y": 566.53125
+    },
+    "t": 445.11,
+    "target": {
+     "x": 534.1015625,
+     "y": 991.5859375
+    }
+   },
+   {
+    "img": "cutscenes/appbuilder/19.webp",
+    "kind": "drag",
+    "label": "drag Conflict Review Date",
+    "hint": "Drag Conflict Review Date next to it",
+    "hot": {
+     "x": 145.5,
+     "y": 538.46875
+    },
+    "t": 454.1,
+    "target": {
+     "x": 931.8203125,
+     "y": 991.5859375
+    }
+   },
+   {
+    "img": "cutscenes/appbuilder/20.webp",
+    "kind": "click",
+    "label": "Save page",
+    "hint": "Save the page",
+    "hot": {
+     "x": 1871.0390625,
+     "y": 71.5
+    },
+    "t": 468.07
+   },
+   {
+    "img": "cutscenes/appbuilder/21.webp",
+    "kind": "click",
+    "label": "confirm Save (required-fields notice)",
+    "hint": "Confirm Save",
+    "hot": {
+     "x": 1231.0390625,
+     "y": 630.5
+    },
+    "t": 475.12
+   }
+  ],
+  "end": "cutscenes/appbuilder/end.webp",
+  "realSeconds": 136.6
+ },
+ "stage": {
+  "title": "Object Manager: Stage",
+  "width": 1920,
+  "height": 1080,
+  "steps": [
+   {
+    "img": "cutscenes/stage/00.webp",
+    "kind": "scroll",
+    "label": "to picklist values",
+    "hint": "Scroll down to the picklist values",
+    "hot": {
+     "x": 900,
+     "y": 600
+    },
+    "t": 496.33
+   },
+   {
+    "img": "cutscenes/stage/01.webp",
+    "kind": "click",
+    "label": "New stage value",
+    "hint": "Click New",
+    "hot": {
+     "x": 959.5234375,
+     "y": 540.5
+    },
+    "t": 498.87
+   },
+   {
+    "img": "cutscenes/stage/02.webp",
+    "kind": "type",
+    "label": "stage name",
+    "hint": "Type Referral Received",
+    "hot": {
+     "x": 850.015625,
+     "y": 431.5
+    },
+    "t": 506.7,
+    "text": "Referral Received"
+   },
+   {
+    "img": "cutscenes/stage/03.webp",
+    "kind": "type",
+    "label": "probability",
+    "hint": "Set the probability to 40",
+    "hot": {
+     "x": 1581.09375,
+     "y": 431.5
+    },
+    "t": 512.39,
+    "text": "40"
+   },
+   {
+    "img": "cutscenes/stage/04.webp",
+    "kind": "click",
+    "label": "Save stage value",
+    "hint": "Save the new value",
+    "hot": {
+     "x": 954.484375,
+     "y": 828
+    },
+    "t": 517.29
+   },
+   {
+    "img": "cutscenes/stage/05.webp",
+    "kind": "click",
+    "label": "Reorder",
+    "hint": "Click Reorder",
+    "hot": {
+     "x": 1012.25,
+     "y": 787.5
+    },
+    "t": 526.67
+   },
+   {
+    "img": "cutscenes/stage/06.webp",
+    "kind": "click",
+    "label": "select Referral Received",
+    "hint": "Select Referral Received",
+    "hot": {
+     "x": 871.9375,
+     "y": 552.84375
+    },
+    "t": 532.98
+   },
+   {
+    "img": "cutscenes/stage/07.webp",
+    "kind": "click",
+    "label": "Up 1",
+    "hint": "Move it up",
+    "hot": {
+     "x": 999.359375,
+     "y": 469.546875
+    },
+    "t": 535.67
+   },
+   {
+    "img": "cutscenes/stage/08.webp",
+    "kind": "click",
+    "label": "Up 2",
+    "hint": "Move it up again",
+    "hot": {
+     "x": 999.359375,
+     "y": 469.546875
+    },
+    "t": 538.57
+   },
+   {
+    "img": "cutscenes/stage/09.webp",
+    "kind": "click",
+    "label": "Up 3",
+    "hint": "Keep moving it up",
+    "hot": {
+     "x": 999.359375,
+     "y": 469.546875
+    },
+    "t": 541.43
+   },
+   {
+    "img": "cutscenes/stage/10.webp",
+    "kind": "click",
+    "label": "Up 4",
+    "hint": "One more, until it sits above Engagement Letter Sent",
+    "hot": {
+     "x": 999.359375,
+     "y": 469.546875
+    },
+    "t": 544.33
+   },
+   {
+    "img": "cutscenes/stage/11.webp",
+    "kind": "click",
+    "label": "Save order",
+    "hint": "Save the order",
+    "hot": {
+     "x": 954.484375,
+     "y": 656.84375
+    },
+    "t": 548.7
+   },
+   {
+    "img": "cutscenes/stage/12.webp",
+    "kind": "type",
+    "label": "Sales Processes",
+    "hint": "Search Setup for Sales Processes",
+    "hot": {
+     "x": 103,
+     "y": 117
+    },
+    "t": 555.49,
+    "text": "Sales Processes"
+   },
+   {
+    "img": "cutscenes/stage/13.webp",
+    "kind": "click",
+    "label": "open Engagement Process",
+    "hint": "Open the Engagement Process",
+    "hot": {
+     "x": 429.5234375,
+     "y": 415.5
+    },
+    "t": 564.85
+   },
+   {
+    "img": "cutscenes/stage/14.webp",
+    "kind": "click",
+    "label": "select Referral Received",
+    "hint": "Select Referral Received",
+    "hot": {
+     "x": 433.359375,
+     "y": 524.84375
+    },
+    "t": 571.65
+   },
+   {
+    "img": "cutscenes/stage/15.webp",
+    "kind": "click",
+    "label": "Add to process",
+    "hint": "Add it to the selected stages",
+    "hot": {
+     "x": 616.6875,
+     "y": 544.671875
+    },
+    "t": 574.37
+   },
+   {
+    "img": "cutscenes/stage/16.webp",
+    "kind": "click",
+    "label": "Save sales process",
+    "hint": "Save",
+    "hot": {
+     "x": 786.484375,
+     "y": 727.84375
+    },
+    "t": 578.6
+   }
+  ],
+  "end": "cutscenes/stage/end.webp",
+  "realSeconds": 87.8
+ },
+ "report": {
+  "title": "Report Builder",
+  "width": 1515,
+  "height": 1080,
+  "steps": [
+   {
+    "img": "cutscenes/report/00.webp",
+    "kind": "click",
+    "label": "report type: Accounts",
+    "hint": "Choose the Accounts report type",
+    "hot": {
+     "x": 717.453125,
+     "y": 629
+    },
+    "t": 723.7
+   },
+   {
+    "img": "cutscenes/report/01.webp",
+    "kind": "click",
+    "label": "Start Report",
+    "hint": "Start the report",
+    "hot": {
+     "x": 1169.421875,
+     "y": 386.59375
+    },
+    "t": 733.62
+   },
+   {
+    "img": "cutscenes/report/02.webp",
+    "kind": "click",
+    "label": "remove column Last Activity",
+    "hint": "remove column Last Activity",
+    "hot": {
+     "x": 251,
+     "y": 425
+    },
+    "t": 756.25
+   },
+   {
+    "img": "cutscenes/report/03.webp",
+    "kind": "click",
+    "label": "remove column Account Owner",
+    "hint": "remove column Account Owner",
+    "hot": {
+     "x": 252,
+     "y": 424
+    },
+    "t": 763.86
+   },
+   {
+    "img": "cutscenes/report/04.webp",
+    "kind": "click",
+    "label": "remove column Billing State/Province",
+    "hint": "remove column Billing State/Province",
+    "hot": {
+     "x": 251,
+     "y": 453
+    },
+    "t": 770.26
+   },
+   {
+    "img": "cutscenes/report/05.webp",
+    "kind": "click",
+    "label": "remove column Type",
+    "hint": "remove column Type",
+    "hot": {
+     "x": 252,
+     "y": 454
+    },
+    "t": 774.46
+   },
+   {
+    "img": "cutscenes/report/06.webp",
+    "kind": "click",
+    "label": "remove column Rating",
+    "hint": "remove column Rating",
+    "hot": {
+     "x": 252,
+     "y": 454
+    },
+    "t": 781.01
+   },
+   {
+    "img": "cutscenes/report/07.webp",
+    "kind": "click",
+    "label": "remove column Last Modified Date",
+    "hint": "remove column Last Modified Date",
+    "hot": {
+     "x": 252,
+     "y": 454
+    },
+    "t": 786.86
+   },
+   {
+    "img": "cutscenes/report/08.webp",
+    "kind": "type",
+    "label": "add column State of Formation",
+    "hint": "add column State of Formation",
+    "hot": {
+     "x": 156.5,
+     "y": 392
+    },
+    "t": 793.14,
+    "text": "State of Formation"
+   },
+   {
+    "img": "cutscenes/report/09.webp",
+    "kind": "click",
+    "label": "column State of Formation",
+    "hint": "column State of Formation",
+    "hot": {
+     "x": 185,
+     "y": 453.75
+    },
+    "t": 800.09
+   },
+   {
+    "img": "cutscenes/report/10.webp",
+    "kind": "type",
+    "label": "add column Parent Account",
+    "hint": "add column Parent Account",
+    "hot": {
+     "x": 156.5,
+     "y": 392
+    },
+    "t": 807.34,
+    "text": "Parent Account"
+   },
+   {
+    "img": "cutscenes/report/11.webp",
+    "kind": "click",
+    "label": "column Parent Account",
+    "hint": "column Parent Account",
+    "hot": {
+     "x": 185,
+     "y": 453.75
+    },
+    "t": 813.81
+   },
+   {
+    "img": "cutscenes/report/12.webp",
+    "kind": "type",
+    "label": "add column Conflict Review Date",
+    "hint": "add column Conflict Review Date",
+    "hot": {
+     "x": 156.5,
+     "y": 392
+    },
+    "t": 818.74,
+    "text": "Conflict Review Date"
+   },
+   {
+    "img": "cutscenes/report/13.webp",
+    "kind": "click",
+    "label": "column Conflict Review Date",
+    "hint": "column Conflict Review Date",
+    "hot": {
+     "x": 185,
+     "y": 453.75
+    },
+    "t": 825.61
+   },
+   {
+    "img": "cutscenes/report/14.webp",
+    "kind": "type",
+    "label": "group Relationship Owner",
+    "hint": "group Relationship Owner",
+    "hot": {
+     "x": 156.5,
+     "y": 272
+    },
+    "t": 833.12,
+    "text": "Relationship Owner"
+   },
+   {
+    "img": "cutscenes/report/15.webp",
+    "kind": "click",
+    "label": "group Relationship Owner",
+    "hint": "group Relationship Owner",
+    "hot": {
+     "x": 185,
+     "y": 333.75
+    },
+    "t": 840.02
+   },
+   {
+    "img": "cutscenes/report/16.webp",
+    "kind": "type",
+    "label": "group Conflict Review Status",
+    "hint": "group Conflict Review Status",
+    "hot": {
+     "x": 156.5,
+     "y": 378
+    },
+    "t": 849.09,
+    "text": "Conflict Review Status"
+   },
+   {
+    "img": "cutscenes/report/17.webp",
+    "kind": "click",
+    "label": "group Conflict Review Status",
+    "hint": "group Conflict Review Status",
+    "hot": {
+     "x": 185,
+     "y": 439.75
+    },
+    "t": 856.24
+   },
+   {
+    "img": "cutscenes/report/18.webp",
+    "kind": "click",
+    "label": "Filters tab",
+    "hint": "Open the Filters tab",
+    "hot": {
+     "x": 218.7421875,
+     "y": 174
+    },
+    "t": 867.26
+   },
+   {
+    "img": "cutscenes/report/19.webp",
+    "kind": "type",
+    "label": "filter Account Record Type",
+    "hint": "filter Account Record Type",
+    "hot": {
+     "x": 156.5,
+     "y": 252
+    },
+    "t": 870.09,
+    "text": "Account Record Type"
+   },
+   {
+    "img": "cutscenes/report/20.webp",
+    "kind": "click",
+    "label": "filter field",
+    "hint": "Pick Account Record Type",
+    "hot": {
+     "x": 185,
+     "y": 313.75
+    },
+    "t": 877.07
+   },
+   {
+    "img": "cutscenes/report/21.webp",
+    "kind": "click",
+    "label": "value Client Entity",
+    "hint": "Choose Client Entity",
+    "hot": {
+     "x": 379.1796875,
+     "y": 563.25
+    },
+    "t": 882.07
+   },
+   {
+    "img": "cutscenes/report/22.webp",
+    "kind": "click",
+    "label": "Apply filter",
+    "hint": "Apply",
+    "hot": {
+     "x": 563.109375,
+     "y": 621.796875
+    },
+    "t": 885.02
+   },
+   {
+    "img": "cutscenes/report/23.webp",
+    "kind": "click",
+    "label": "Save & Run",
+    "hint": "Click Save & Run",
+    "hot": {
+     "x": 1184.5859375,
+     "y": 122
+    },
+    "t": 896.7
+   },
+   {
+    "img": "cutscenes/report/24.webp",
+    "kind": "type",
+    "label": "report name",
+    "hint": "Name the report",
+    "hot": {
+     "x": 760,
+     "y": 460.5
+    },
+    "t": 901.84,
+    "text": "Conflict Review by Relationship Owner"
+   },
+   {
+    "img": "cutscenes/report/25.webp",
+    "kind": "click",
+    "label": "Select Folder",
+    "hint": "Choose a folder",
+    "hot": {
+     "x": 1206.609375,
+     "y": 703.5
+    },
+    "t": 908.65
+   },
+   {
+    "img": "cutscenes/report/26.webp",
+    "kind": "type",
+    "label": "search folders",
+    "hint": "Search for Private Wealth",
+    "hot": {
+     "x": 936.5,
+     "y": 188
+    },
+    "t": 915.62,
+    "text": "Private Wealth"
+   },
+   {
+    "img": "cutscenes/report/27.webp",
+    "kind": "click",
+    "label": "folder Private Wealth",
+    "hint": "Pick Private Wealth",
+    "hot": {
+     "x": 727.8125,
+     "y": 270.5
+    },
+    "t": 923.29
+   },
+   {
+    "img": "cutscenes/report/28.webp",
+    "kind": "click",
+    "label": "confirm folder",
+    "hint": "Select the folder",
+    "hot": {
+     "x": 1198.90625,
+     "y": 972
+    },
+    "t": 929.41
+   },
+   {
+    "img": "cutscenes/report/29.webp",
+    "kind": "click",
+    "label": "Save report",
+    "hint": "Save",
+    "hot": {
+     "x": 1242.6484375,
+     "y": 773.5
+    },
+    "t": 933.78
+   }
+  ],
+  "end": "cutscenes/report/end.webp",
+  "realSeconds": 234.0
+ }
+}

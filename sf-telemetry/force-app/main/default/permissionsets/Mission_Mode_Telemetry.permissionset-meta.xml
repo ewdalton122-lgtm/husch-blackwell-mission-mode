@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label>Mission Mode Telemetry </label>
+    <description>Read and manage Mission Mode telemetry events.</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <classAccesses><apexClass>MissionTelemetry</apexClass><enabled>true</enabled></classAccesses>
+    <objectPermissions><allowCreate>true</allowCreate><allowDelete>true</allowDelete><allowEdit>true</allowEdit><allowRead>true</allowRead><modifyAllRecords>false</modifyAllRecords><object>Mission_Event__c</object><viewAllRecords>true</viewAllRecords></objectPermissions>
+    <fieldPermissions><editable>true</editable><field>Mission_Event__c.Browser__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Mission_Event__c.Campaign__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Mission_Event__c.Detail__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Mission_Event__c.Elapsed_Seconds__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Mission_Event__c.Goal__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Mission_Event__c.Intent__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Mission_Event__c.Mission__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Mission_Event__c.Occurred__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Mission_Event__c.Page__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Mission_Event__c.Session_Key__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Mission_Event__c.Type__c</field><readable>true</readable></fieldPermissions>
+</PermissionSet>

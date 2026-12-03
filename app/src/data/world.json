@@ -1,0 +1,2561 @@
+{
+ "org": {
+  "name": "Private Wealth demo org (fictional data)",
+  "app": "Private Wealth",
+  "admin": "005Wt0000087TDZIA2",
+  "scannedAt": "2026-12-03T14:32:19.906561Z"
+ },
+ "users": [
+  {
+   "Id": "005Wt0000087TDZIA2",
+   "Name": "Eric Dalton",
+   "FirstName": "Eric",
+   "LastName": "Dalton",
+   "Title": null,
+   "Email": "edalton@salesforce.com"
+  },
+  {
+   "Id": "005Wt000009tdJjIAI",
+   "Name": "Celeste Marlowe",
+   "FirstName": "Celeste",
+   "LastName": "Marlowe",
+   "Title": "Attorney, Private Wealth Group",
+   "Email": "celeste.marlowe@example.com"
+  },
+  {
+   "Id": "005Wt000009tdJiIAI",
+   "Name": "Jordan Reyes",
+   "FirstName": "Jordan",
+   "LastName": "Reyes",
+   "Title": "Paralegal",
+   "Email": "jordan.reyes@example.com"
+  },
+  {
+   "Id": "005Wt000009tdJkIAI",
+   "Name": "Owen Thackeray",
+   "FirstName": "Owen",
+   "LastName": "Thackeray",
+   "Title": "Attorney, Corporate Group",
+   "Email": "owen.thackeray@example.com"
+  },
+  {
+   "Id": "005Wt000009tdJhIAI",
+   "Name": "Dana Whitfield",
+   "FirstName": "Dana",
+   "LastName": "Whitfield",
+   "Title": "Partner, Private Wealth Group",
+   "Email": "dana.whitfield@example.com"
+  }
+ ],
+ "accounts": [
+  {
+   "Id": "001Wt00001s2hcNIAQ",
+   "Name": "Harrington Family",
+   "RecordType": {
+    "DeveloperName": "Household",
+    "Name": "Household"
+   },
+   "ParentId": null,
+   "Relationship_Owner__c": "005Wt000009tdJhIAI",
+   "Practice_Group__c": "Private Wealth",
+   "State_of_Formation__c": null,
+   "OwnerId": "005Wt0000087TDZIA2",
+   "CreatedDate": "2026-12-02T03:09:58.000+0000",
+   "LastModifiedDate": "2026-12-02T03:09:58.000+0000",
+   "Description": "Fictional demo record.",
+   "Conflict_Review_Status__c": null,
+   "Conflict_Review_Date__c": null
+  },
+  {
+   "Id": "001Wt00001s2r73IAA",
+   "Name": "Harrington Family Trust",
+   "RecordType": {
+    "DeveloperName": "Client_Entity",
+    "Name": "Client Entity"
+   },
+   "ParentId": "001Wt00001s2hcNIAQ",
+   "Relationship_Owner__c": "005Wt000009tdJhIAI",
+   "Practice_Group__c": "Private Wealth",
+   "State_of_Formation__c": "Missouri",
+   "OwnerId": "005Wt0000087TDZIA2",
+   "CreatedDate": "2026-12-02T03:10:01.000+0000",
+   "LastModifiedDate": "2026-12-02T03:10:55.000+0000",
+   "Description": "Fictional demo record.",
+   "Conflict_Review_Status__c": null,
+   "Conflict_Review_Date__c": null
+  },
+  {
+   "Id": "001Wt00001s2qZCIAY",
+   "Name": "Harrington Holdings LLC",
+   "RecordType": {
+    "DeveloperName": "Client_Entity",
+    "Name": "Client Entity"
+   },
+   "ParentId": "001Wt00001s2kqNIAQ",
+   "Relationship_Owner__c": "005Wt000009tdJkIAI",
+   "Practice_Group__c": "Corporate",
+   "State_of_Formation__c": "Missouri",
+   "OwnerId": "005Wt0000087TDZIA2",
+   "CreatedDate": "2026-12-02T03:10:09.000+0000",
+   "LastModifiedDate": "2026-12-02T22:42:25.000+0000",
+   "Description": "Fictional demo record.",
+   "Conflict_Review_Status__c": null,
+   "Conflict_Review_Date__c": null
+  },
+  {
+   "Id": "001Wt00001s2r8fIAA",
+   "Name": "Harrington Holdings LLC",
+   "RecordType": {
+    "DeveloperName": "Client_Entity",
+    "Name": "Client Entity"
+   },
+   "ParentId": "001Wt00001s2hcNIAQ",
+   "Relationship_Owner__c": "005Wt000009tdJhIAI",
+   "Practice_Group__c": "Private Wealth",
+   "State_of_Formation__c": "Delaware",
+   "OwnerId": "005Wt0000087TDZIA2",
+   "CreatedDate": "2026-12-02T03:10:04.000+0000",
+   "LastModifiedDate": "2026-12-02T22:41:43.000+0000",
+   "Description": "Fictional demo record.",
+   "Conflict_Review_Status__c": null,
+   "Conflict_Review_Date__c": null
+  },
+  {
+   "Id": "001Wt00001s2kqNIAQ",
+   "Name": "Harrington Logistics Group",
+   "RecordType": {
+    "DeveloperName": "Client_Entity",
+    "Name": "Client Entity"
+   },
+   "ParentId": null,
+   "Relationship_Owner__c": "005Wt000009tdJkIAI",
+   "Practice_Group__c": "Corporate",
+   "State_of_Formation__c": "Missouri",
+   "OwnerId": "005Wt0000087TDZIA2",
+   "CreatedDate": "2026-12-02T03:10:06.000+0000",
+   "LastModifiedDate": "2026-12-02T03:11:03.000+0000",
+   "Description": "Fictional demo record.",
+   "Conflict_Review_Status__c": null,
+   "Conflict_Review_Date__c": null
+  },
+  {
+   "Id": "001Wt00001s2rDVIAY",
+   "Name": "Lindqvist Dynasty Trust",
+   "RecordType": {
+    "DeveloperName": "Client_Entity",
+    "Name": "Client Entity"
+   },
+   "ParentId": "001Wt00001s2nmeIAA",
+   "Relationship_Owner__c": "005Wt000009tdJhIAI",
+   "Practice_Group__c": "Private Wealth",
+   "State_of_Formation__c": "Nevada",
+   "OwnerId": "005Wt0000087TDZIA2",
+   "CreatedDate": "2026-12-02T03:10:21.000+0000",
+   "LastModifiedDate": "2026-12-02T03:11:11.000+0000",
+   "Description": "Fictional demo record.",
+   "Conflict_Review_Status__c": null,
+   "Conflict_Review_Date__c": null
+  },
+  {
+   "Id": "001Wt00001s2nmeIAA",
+   "Name": "Lindqvist Family",
+   "RecordType": {
+    "DeveloperName": "Household",
+    "Name": "Household"
+   },
+   "ParentId": null,
+   "Relationship_Owner__c": "005Wt000009tdJhIAI",
+   "Practice_Group__c": "Private Wealth",
+   "State_of_Formation__c": null,
+   "OwnerId": "005Wt0000087TDZIA2",
+   "CreatedDate": "2026-12-02T03:10:19.000+0000",
+   "LastModifiedDate": "2026-12-02T03:11:14.000+0000",
+   "Description": "Fictional demo record.",
+   "Conflict_Review_Status__c": null,
+   "Conflict_Review_Date__c": null
+  },
+  {
+   "Id": "001Wt00001s2pIBIAY",
+   "Name": "Meridian CPA Partners",
+   "RecordType": {
+    "DeveloperName": "Referral_Source",
+    "Name": "Referral Source"
+   },
+   "ParentId": null,
+   "Relationship_Owner__c": "005Wt000009tdJjIAI",
+   "Practice_Group__c": null,
+   "State_of_Formation__c": null,
+   "OwnerId": "005Wt0000087TDZIA2",
+   "CreatedDate": "2026-12-02T03:10:23.000+0000",
+   "LastModifiedDate": "2026-12-02T03:10:23.000+0000",
+   "Description": "Fictional demo record.",
+   "Conflict_Review_Status__c": null,
+   "Conflict_Review_Date__c": null
+  },
+  {
+   "Id": "001Wt00001s2oVmIAI",
+   "Name": "Okafor Family",
+   "RecordType": {
+    "DeveloperName": "Household",
+    "Name": "Household"
+   },
+   "ParentId": null,
+   "Relationship_Owner__c": "005Wt000009tdJjIAI",
+   "Practice_Group__c": "Private Wealth",
+   "State_of_Formation__c": null,
+   "OwnerId": "005Wt0000087TDZIA2",
+   "CreatedDate": "2026-12-02T03:10:11.000+0000",
+   "LastModifiedDate": "2026-12-02T03:11:18.000+0000",
+   "Description": "Fictional demo record.",
+   "Conflict_Review_Status__c": null,
+   "Conflict_Review_Date__c": null
+  },
+  {
+   "Id": "001Wt00001s2jTVIAY",
+   "Name": "Okafor Family Foundation",
+   "RecordType": {
+    "DeveloperName": "Client_Entity",
+    "Name": "Client Entity"
+   },
+   "ParentId": "001Wt00001s2oVmIAI",
+   "Relationship_Owner__c": "005Wt000009tdJjIAI",
+   "Practice_Group__c": "Private Wealth",
+   "State_of_Formation__c": "Missouri",
+   "OwnerId": "005Wt0000087TDZIA2",
+   "CreatedDate": "2026-12-02T03:10:14.000+0000",
+   "LastModifiedDate": "2026-12-02T03:11:05.000+0000",
+   "Description": "Fictional demo record.",
+   "Conflict_Review_Status__c": null,
+   "Conflict_Review_Date__c": null
+  },
+  {
+   "Id": "001Wt00001s2rAHIAY",
+   "Name": "Okafor Real Estate Holdings LLC",
+   "RecordType": {
+    "DeveloperName": "Client_Entity",
+    "Name": "Client Entity"
+   },
+   "ParentId": "001Wt00001s2oVmIAI",
+   "Relationship_Owner__c": "005Wt000009tdJjIAI",
+   "Practice_Group__c": "Real Estate",
+   "State_of_Formation__c": "Kansas",
+   "OwnerId": "005Wt0000087TDZIA2",
+   "CreatedDate": "2026-12-02T03:10:16.000+0000",
+   "LastModifiedDate": "2026-12-02T03:11:08.000+0000",
+   "Description": "Fictional demo record.",
+   "Conflict_Review_Status__c": null,
+   "Conflict_Review_Date__c": null
+  },
+  {
+   "Id": "001Wt00001s2rF7IAI",
+   "Name": "Stonebridge Private Bank",
+   "RecordType": {
+    "DeveloperName": "Referral_Source",
+    "Name": "Referral Source"
+   },
+   "ParentId": null,
+   "Relationship_Owner__c": "005Wt000009tdJhIAI",
+   "Practice_Group__c": null,
+   "State_of_Formation__c": null,
+   "OwnerId": "005Wt0000087TDZIA2",
+   "CreatedDate": "2026-12-02T03:10:26.000+0000",
+   "LastModifiedDate": "2026-12-02T03:10:26.000+0000",
+   "Description": "Fictional demo record.",
+   "Conflict_Review_Status__c": null,
+   "Conflict_Review_Date__c": null
+  }
+ ],
+ "contacts": [
+  {
+   "Id": "003Wt00000cMwqfIAC",
+   "FirstName": "Paula",
+   "LastName": "Brennan",
+   "Name": "Paula Brennan",
+   "Title": "Partner, CPA",
+   "Email": "paula.brennan@example.com",
+   "Phone": null,
+   "AccountId": "001Wt00001s2pIBIAY"
+  },
+  {
+   "Id": "003Wt00000cMrz5IAC",
+   "FirstName": "Victor",
+   "LastName": "Hale",
+   "Name": "Victor Hale",
+   "Title": "Senior Wealth Advisor",
+   "Email": "victor.hale@example.com",
+   "Phone": null,
+   "AccountId": "001Wt00001s2rF7IAI"
+  },
+  {
+   "Id": "003Wt00000cMwibIAC",
+   "FirstName": "Thomas",
+   "LastName": "Harrington",
+   "Name": "Thomas Harrington",
+   "Title": "Trustee",
+   "Email": "thomas.harrington@example.com",
+   "Phone": null,
+   "AccountId": "001Wt00001s2hcNIAQ"
+  },
+  {
+   "Id": "003Wt00000cMqNAIA0",
+   "FirstName": "Grace",
+   "LastName": "Harrington",
+   "Name": "Grace Harrington",
+   "Title": "Beneficiary",
+   "Email": "grace.harrington@example.com",
+   "Phone": null,
+   "AccountId": "001Wt00001s2hcNIAQ"
+  },
+  {
+   "Id": "003Wt00000cMwgzIAC",
+   "FirstName": "Eleanor",
+   "LastName": "Harrington",
+   "Name": "Eleanor Harrington",
+   "Title": "Matriarch",
+   "Email": "eleanor.harrington@example.com",
+   "Phone": null,
+   "AccountId": "001Wt00001s2hcNIAQ"
+  },
+  {
+   "Id": "003Wt00000cMwp3IAC",
+   "FirstName": "Erik",
+   "LastName": "Lindqvist",
+   "Name": "Erik Lindqvist",
+   "Title": "Trustee",
+   "Email": "erik.lindqvist@example.com",
+   "Phone": null,
+   "AccountId": "001Wt00001s2nmeIAA"
+  },
+  {
+   "Id": "003Wt00000cMwnRIAS",
+   "FirstName": "Ingrid",
+   "LastName": "Lindqvist",
+   "Name": "Ingrid Lindqvist",
+   "Title": "Grantor",
+   "Email": "ingrid.lindqvist@example.com",
+   "Phone": null,
+   "AccountId": "001Wt00001s2nmeIAA"
+  },
+  {
+   "Id": "003Wt00000cMwkDIAS",
+   "FirstName": "Adaeze",
+   "LastName": "Okafor",
+   "Name": "Adaeze Okafor",
+   "Title": "Foundation Chair",
+   "Email": "adaeze.okafor@example.com",
+   "Phone": null,
+   "AccountId": "001Wt00001s2oVmIAI"
+  },
+  {
+   "Id": "003Wt00000cMwlpIAC",
+   "FirstName": "Chidi",
+   "LastName": "Okafor",
+   "Name": "Chidi Okafor",
+   "Title": "Managing Member",
+   "Email": "chidi.okafor@example.com",
+   "Phone": null,
+   "AccountId": "001Wt00001s2oVmIAI"
+  }
+ ],
+ "engagements": [
+  {
+   "Id": "006Wt00000KU92MIAT",
+   "Name": "Harrington Family Trust - Estate Plan Update",
+   "AccountId": "001Wt00001s2r73IAA",
+   "StageName": "Engagement Letter Sent",
+   "CloseDate": "2026-12-22",
+   "OwnerId": "005Wt000009tdJhIAI",
+   "Referral_Source__c": "001Wt00001s2pIBIAY",
+   "Description": "Fictional demo engagement.",
+   "CreatedDate": "2026-12-02T03:10:54.000+0000"
+  },
+  {
+   "Id": "006Wt00000KU9jtIAD",
+   "Name": "Harrington Holdings LLC - Entity Formation Follow-up",
+   "AccountId": "001Wt00001s2qZCIAY",
+   "StageName": "Initial Contact",
+   "CloseDate": "2027-01-16",
+   "OwnerId": "005Wt000009tdJkIAI",
+   "Referral_Source__c": null,
+   "Description": "Fictional demo engagement.",
+   "CreatedDate": "2026-12-02T03:11:00.000+0000"
+  },
+  {
+   "Id": "006Wt00000KU6hCIAT",
+   "Name": "Harrington Holdings LLC - Operating Agreement Review",
+   "AccountId": "001Wt00001s2r8fIAA",
+   "StageName": "Consultation Scheduled",
+   "CloseDate": "2027-01-06",
+   "OwnerId": "005Wt000009tdJhIAI",
+   "Referral_Source__c": null,
+   "Description": "Fictional demo engagement.",
+   "CreatedDate": "2026-12-02T03:10:57.000+0000"
+  },
+  {
+   "Id": "006Wt00000KU9lVIAT",
+   "Name": "Harrington Logistics Group - Succession Planning",
+   "AccountId": "001Wt00001s2kqNIAQ",
+   "StageName": "Engaged",
+   "CloseDate": "2026-11-22",
+   "OwnerId": "005Wt000009tdJkIAI",
+   "Referral_Source__c": null,
+   "Description": "Fictional demo engagement.",
+   "CreatedDate": "2026-12-02T03:11:02.000+0000"
+  },
+  {
+   "Id": "006Wt00000KU9f4IAD",
+   "Name": "Lindqvist Dynasty Trust - Trust Restatement",
+   "AccountId": "001Wt00001s2rDVIAY",
+   "StageName": "Consultation Scheduled",
+   "CloseDate": "2027-01-01",
+   "OwnerId": "005Wt000009tdJhIAI",
+   "Referral_Source__c": "001Wt00001s2rF7IAI",
+   "Description": "Fictional demo engagement.",
+   "CreatedDate": "2026-12-02T03:11:10.000+0000"
+  },
+  {
+   "Id": "006Wt00000KU9qLIAT",
+   "Name": "Lindqvist Family - Gift Planning",
+   "AccountId": "001Wt00001s2nmeIAA",
+   "StageName": "Initial Contact",
+   "CloseDate": "2027-01-31",
+   "OwnerId": "005Wt000009tdJhIAI",
+   "Referral_Source__c": "001Wt00001s2pIBIAY",
+   "Description": "Fictional demo engagement.",
+   "CreatedDate": "2026-12-02T03:11:14.000+0000"
+  },
+  {
+   "Id": "006Wt00000KU9rxIAD",
+   "Name": "Okafor Family - Prenuptial Agreement",
+   "AccountId": "001Wt00001s2oVmIAI",
+   "StageName": "Closed Lost",
+   "CloseDate": "2026-10-23",
+   "OwnerId": "005Wt000009tdJjIAI",
+   "Referral_Source__c": null,
+   "Description": "Fictional demo engagement.",
+   "CreatedDate": "2026-12-02T03:11:17.000+0000"
+  },
+  {
+   "Id": "006Wt00000KU9n7IAD",
+   "Name": "Okafor Family Foundation - Annual Governance",
+   "AccountId": "001Wt00001s2jTVIAY",
+   "StageName": "Engaged",
+   "CloseDate": "2026-11-07",
+   "OwnerId": "005Wt000009tdJjIAI",
+   "Referral_Source__c": null,
+   "Description": "Fictional demo engagement.",
+   "CreatedDate": "2026-12-02T03:11:05.000+0000"
+  },
+  {
+   "Id": "006Wt00000KU9ojIAD",
+   "Name": "Okafor Real Estate Holdings LLC - Property Transfer",
+   "AccountId": "001Wt00001s2rAHIAY",
+   "StageName": "Engagement Letter Sent",
+   "CloseDate": "2026-12-17",
+   "OwnerId": "005Wt000009tdJjIAI",
+   "Referral_Source__c": "001Wt00001s2rF7IAI",
+   "Description": "Fictional demo engagement.",
+   "CreatedDate": "2026-12-02T03:11:07.000+0000"
+  }
+ ],
+ "leads": [
+  {
+   "Id": "00QSIM000000000",
+   "FirstName": "Margaret",
+   "LastName": "Okonkwo-Hale",
+   "Name": "Margaret Okonkwo-Hale",
+   "Company": "Hale Family Office",
+   "Title": "Principal",
+   "Status": "New",
+   "LeadSource": "Meridian CPA Partners",
+   "Description": "Estate plan review for blended family",
+   "State": "MO",
+   "OwnerId": "005Wt000009tdJjIAI",
+   "Email": "margaret.okonkwohale@example.com",
+   "Phone": "(816) 555-0100",
+   "CreatedDate": "2026-11-03"
+  },
+  {
+   "Id": "00QSIM000000001",
+   "FirstName": "Theodore",
+   "LastName": "Vasquez",
+   "Name": "Theodore Vasquez",
+   "Company": "Vasquez Ranch Holdings LLC",
+   "Title": "Principal",
+   "Status": "Working",
+   "LeadSource": "Website",
+   "Description": "Entity formation for ranch succession",
+   "State": "KS",
+   "OwnerId": "005Wt000009tdJkIAI",
+   "Email": "theodore.vasquez@example.com",
+   "Phone": "(816) 555-0101",
+   "CreatedDate": "2026-11-05"
+  },
+  {
+   "Id": "00QSIM000000002",
+   "FirstName": "Priya",
+   "LastName": "Raman",
+   "Name": "Priya Raman",
+   "Company": "Raman Dental Group",
+   "Title": "Principal",
+   "Status": "Working",
+   "LeadSource": "Stonebridge Private Bank",
+   "Description": "Buy-sell agreement and trust funding",
+   "State": "NE",
+   "OwnerId": "005Wt000009tdJhIAI",
+   "Email": "priya.raman@example.com",
+   "Phone": "(816) 555-0102",
+   "CreatedDate": "2026-11-07"
+  },
+  {
+   "Id": "00QSIM000000003",
+   "FirstName": "Charles",
+   "LastName": "Whitcombe",
+   "Name": "Charles Whitcombe",
+   "Company": "Whitcombe Heritage Trust",
+   "Title": "Principal",
+   "Status": "Nurturing",
+   "LeadSource": "Referral: existing client",
+   "Description": "Trust administration after a death in the family",
+   "State": "CO",
+   "OwnerId": "005Wt000009tdJjIAI",
+   "Email": "charles.whitcombe@example.com",
+   "Phone": "(816) 555-0103",
+   "CreatedDate": "2026-11-09"
+  },
+  {
+   "Id": "00QSIM000000004",
+   "FirstName": "Lena",
+   "LastName": "Brandt",
+   "Name": "Lena Brandt",
+   "Company": "Brandt Logistics Group",
+   "Title": "Principal",
+   "Status": "New",
+   "LeadSource": "Meridian CPA Partners",
+   "Description": "Family business succession plan",
+   "State": "IL",
+   "OwnerId": "005Wt000009tdJkIAI",
+   "Email": "lena.brandt@example.com",
+   "Phone": "(816) 555-0104",
+   "CreatedDate": "2026-11-11"
+  },
+  {
+   "Id": "00QSIM000000005",
+   "FirstName": "Samuel",
+   "LastName": "Achterberg",
+   "Name": "Samuel Achterberg",
+   "Company": "Achterberg Farms",
+   "Title": "Principal",
+   "Status": "New",
+   "LeadSource": "Seminar",
+   "Description": "Farm succession and land trust",
+   "State": "MO",
+   "OwnerId": "005Wt000009tdJhIAI",
+   "Email": "samuel.achterberg@example.com",
+   "Phone": "(816) 555-0105",
+   "CreatedDate": "2026-11-13"
+  },
+  {
+   "Id": "00QSIM000000006",
+   "FirstName": "Grace",
+   "LastName": "Liu",
+   "Name": "Grace Liu",
+   "Company": "Liu Family Foundation",
+   "Title": "Principal",
+   "Status": "Working",
+   "LeadSource": "Website",
+   "Description": "Private foundation governance",
+   "State": "TX",
+   "OwnerId": "005Wt000009tdJjIAI",
+   "Email": "grace.liu@example.com",
+   "Phone": "(816) 555-0106",
+   "CreatedDate": "2026-11-15"
+  },
+  {
+   "Id": "00QSIM000000007",
+   "FirstName": "Daniel",
+   "LastName": "Moreau",
+   "Name": "Daniel Moreau",
+   "Company": "Moreau Vineyards LLC",
+   "Title": "Principal",
+   "Status": "Working",
+   "LeadSource": "Stonebridge Private Bank",
+   "Description": "Gifting strategy and LLC restructuring",
+   "State": "MO",
+   "OwnerId": "005Wt000009tdJkIAI",
+   "Email": "daniel.moreau@example.com",
+   "Phone": "(816) 555-0107",
+   "CreatedDate": "2026-11-17"
+  },
+  {
+   "Id": "00QSIM000000008",
+   "FirstName": "Hannah",
+   "LastName": "Kowalski",
+   "Name": "Hannah Kowalski",
+   "Company": "Hannah Kowalski",
+   "Title": null,
+   "Status": "Nurturing",
+   "LeadSource": "Website",
+   "Description": "Wills and powers of attorney",
+   "State": "KS",
+   "OwnerId": "005Wt000009tdJhIAI",
+   "Email": "hannah.kowalski@example.com",
+   "Phone": "(816) 555-0108",
+   "CreatedDate": "2026-11-19"
+  },
+  {
+   "Id": "00QSIM000000009",
+   "FirstName": "Isaac",
+   "LastName": "Ferreira",
+   "Name": "Isaac Ferreira",
+   "Company": "Ferreira Real Estate Partners",
+   "Title": "Principal",
+   "Status": "New",
+   "LeadSource": "Referral: existing client",
+   "Description": "Dynasty trust for real estate holdings",
+   "State": "NE",
+   "OwnerId": "005Wt000009tdJjIAI",
+   "Email": "isaac.ferreira@example.com",
+   "Phone": "(816) 555-0109",
+   "CreatedDate": "2026-11-21"
+  },
+  {
+   "Id": "00QSIM000000010",
+   "FirstName": "Olivia",
+   "LastName": "Sandoval",
+   "Name": "Olivia Sandoval",
+   "Company": "Sandoval Medical Holdings",
+   "Title": "Principal",
+   "Status": "New",
+   "LeadSource": "Meridian CPA Partners",
+   "Description": "Asset protection review",
+   "State": "CO",
+   "OwnerId": "005Wt000009tdJkIAI",
+   "Email": "olivia.sandoval@example.com",
+   "Phone": "(816) 555-0110",
+   "CreatedDate": "2026-11-23"
+  },
+  {
+   "Id": "00QSIM000000011",
+   "FirstName": "Victor",
+   "LastName": "Nakamura",
+   "Name": "Victor Nakamura",
+   "Company": "Nakamura Family Office",
+   "Title": "Principal",
+   "Status": "Working",
+   "LeadSource": "Seminar",
+   "Description": "Generational wealth transfer planning",
+   "State": "IL",
+   "OwnerId": "005Wt000009tdJhIAI",
+   "Email": "victor.nakamura@example.com",
+   "Phone": "(816) 555-0111",
+   "CreatedDate": "2026-11-25"
+  },
+  {
+   "Id": "00QSIM000000012",
+   "FirstName": "Ruth",
+   "LastName": "Eberhardt",
+   "Name": "Ruth Eberhardt",
+   "Company": "Ruth Eberhardt",
+   "Title": null,
+   "Status": "Working",
+   "LeadSource": "Website",
+   "Description": "Special needs trust for a grandchild",
+   "State": "MO",
+   "OwnerId": "005Wt000009tdJjIAI",
+   "Email": "ruth.eberhardt@example.com",
+   "Phone": "(816) 555-0112",
+   "CreatedDate": "2026-11-27"
+  },
+  {
+   "Id": "00QSIM000000013",
+   "FirstName": "Marcus",
+   "LastName": "Delacroix",
+   "Name": "Marcus Delacroix",
+   "Company": "Delacroix Capital LLC",
+   "Title": "Principal",
+   "Status": "Nurturing",
+   "LeadSource": "Stonebridge Private Bank",
+   "Description": "Entity formation (Delaware vs Missouri)",
+   "State": "TX",
+   "OwnerId": "005Wt000009tdJkIAI",
+   "Email": "marcus.delacroix@example.com",
+   "Phone": "(816) 555-0113",
+   "CreatedDate": "2026-11-29"
+  },
+  {
+   "Id": "00QSIM000000014",
+   "FirstName": "Evelyn",
+   "LastName": "Strand",
+   "Name": "Evelyn Strand",
+   "Company": "Strand Timber Co.",
+   "Title": "Principal",
+   "Status": "New",
+   "LeadSource": "Referral: existing client",
+   "Description": "Business sale and estate tax planning",
+   "State": "MO",
+   "OwnerId": "005Wt000009tdJhIAI",
+   "Email": "evelyn.strand@example.com",
+   "Phone": "(816) 555-0114",
+   "CreatedDate": "2026-12-01"
+  }
+ ],
+ "picklists": {
+  "Practice_Group__c": [
+   "Private Wealth",
+   "Corporate",
+   "Real Estate",
+   "Tax"
+  ],
+  "State_of_Formation__c": [
+   "Colorado",
+   "Delaware",
+   "Illinois",
+   "Kansas",
+   "Missouri",
+   "Nebraska",
+   "Nevada",
+   "Texas",
+   "Wyoming"
+  ],
+  "EngagementStages": [
+   "Initial Contact",
+   "Consultation Scheduled",
+   "Engagement Letter Sent",
+   "Engaged",
+   "Closed Lost"
+  ],
+  "LeadStatus": [
+   "New",
+   "Working",
+   "Nurturing",
+   "Qualified",
+   "Unqualified"
+  ]
+ },
+ "listViews": {
+  "Account": [
+   {
+    "id": "PW_Client_Entities",
+    "label": "PW: Client Entities",
+    "filter": {
+     "rt": "Client_Entity"
+    },
+    "columns": [
+     "Name",
+     "State_of_Formation__c",
+     "ParentId",
+     "Relationship_Owner__c"
+    ]
+   },
+   {
+    "id": "PW_Households",
+    "label": "PW: Households",
+    "filter": {
+     "rt": "Household"
+    },
+    "columns": [
+     "Name",
+     "Relationship_Owner__c",
+     "Practice_Group__c"
+    ]
+   },
+   {
+    "id": "All",
+    "label": "All Private Wealth Accounts",
+    "filter": {},
+    "columns": [
+     "Name",
+     "RecordType",
+     "ParentId",
+     "Relationship_Owner__c"
+    ]
+   }
+  ],
+  "Contact": [
+   {
+    "id": "All",
+    "label": "All Contacts",
+    "filter": {},
+    "columns": [
+     "Name",
+     "AccountId",
+     "Title",
+     "Email"
+    ]
+   }
+  ],
+  "Opportunity": [
+   {
+    "id": "All",
+    "label": "All Engagements",
+    "filter": {},
+    "columns": [
+     "Name",
+     "AccountId",
+     "StageName",
+     "CloseDate",
+     "OwnerId"
+    ]
+   }
+  ],
+  "Lead": [
+   {
+    "id": "All",
+    "label": "All Open Leads",
+    "filter": {},
+    "columns": [
+     "Name",
+     "Company",
+     "Status",
+     "LeadSource",
+     "OwnerId"
+    ]
+   }
+  ]
+ },
+ "layouts": {
+  "Account": [
+   {
+    "label": "Client Overview",
+    "fields": [
+     "Name",
+     "Relationship_Owner__c",
+     "RecordType",
+     "Practice_Group__c",
+     "ParentId",
+     "State_of_Formation__c"
+    ]
+   },
+   {
+    "label": "System Information",
+    "fields": [
+     "OwnerId",
+     "LastModifiedById",
+     "CreatedById"
+    ]
+   }
+  ],
+  "Opportunity": [
+   {
+    "label": "Engagement Details",
+    "fields": [
+     "Name",
+     "StageName",
+     "AccountId",
+     "CloseDate",
+     "Referral_Source__c",
+     "OwnerId",
+     "Description",
+     "RecordType"
+    ]
+   }
+  ],
+  "Contact": [
+   {
+    "label": "Contact Information",
+    "fields": [
+     "Name",
+     "AccountId",
+     "Title",
+     "Email",
+     "Phone"
+    ]
+   }
+  ],
+  "Lead": [
+   {
+    "label": "Lead Information",
+    "fields": [
+     "Name",
+     "Company",
+     "Title",
+     "Status",
+     "LeadSource",
+     "Email",
+     "Phone",
+     "State",
+     "OwnerId",
+     "Description"
+    ]
+   }
+  ]
+ },
+ "highlights": {
+  "Account": [
+   "RecordType",
+   "ParentId",
+   "Relationship_Owner__c",
+   "State_of_Formation__c",
+   "Practice_Group__c"
+  ],
+  "Opportunity": [
+   "AccountId",
+   "StageName",
+   "CloseDate",
+   "OwnerId",
+   "Referral_Source__c"
+  ],
+  "Contact": [
+   "Title",
+   "AccountId",
+   "Email",
+   "Phone"
+  ],
+  "Lead": [
+   "Company",
+   "Status",
+   "LeadSource",
+   "OwnerId"
+  ]
+ },
+ "reports": [
+  {
+   "id": "00OWt0000079PcfMAE",
+   "name": "PW: Engagements by Stage",
+   "devName": "PW_Engagements_by_Stage",
+   "folder": "Private Wealth"
+  }
+ ],
+ "dashboards": [
+  {
+   "id": "01ZWt000002gkbZMAQ",
+   "title": "Private Wealth Overview",
+   "description": "Private Wealth Group overview (demo, fictional data)."
+  }
+ ],
+ "permissionSets": [
+  {
+   "api": "Private_Wealth_Attorney",
+   "label": "Private Wealth Attorney",
+   "description": "Attorneys in the Private Wealth Group (demo)."
+  },
+  {
+   "api": "Private_Wealth_Staff",
+   "label": "Private Wealth Staff",
+   "description": "Paralegals and staff in the Private Wealth Group (demo)."
+  }
+ ],
+ "objects": {
+  "Account": {
+   "label": "Account",
+   "fields": [
+    {
+     "label": "Account ID",
+     "api": "Id",
+     "type": "id"
+    },
+    {
+     "label": "Deleted",
+     "api": "IsDeleted",
+     "type": "boolean"
+    },
+    {
+     "label": "Master Record ID",
+     "api": "MasterRecordId",
+     "type": "reference"
+    },
+    {
+     "label": "Account Name",
+     "api": "Name",
+     "type": "string"
+    },
+    {
+     "label": "Last Name",
+     "api": "LastName",
+     "type": "string"
+    },
+    {
+     "label": "First Name",
+     "api": "FirstName",
+     "type": "string"
+    },
+    {
+     "label": "Salutation",
+     "api": "Salutation",
+     "type": "picklist"
+    },
+    {
+     "label": "Account Type",
+     "api": "Type",
+     "type": "picklist"
+    },
+    {
+     "label": "Record Type ID",
+     "api": "RecordTypeId",
+     "type": "reference"
+    },
+    {
+     "label": "Parent Account ID",
+     "api": "ParentId",
+     "type": "reference"
+    },
+    {
+     "label": "Billing Street",
+     "api": "BillingStreet",
+     "type": "textarea"
+    },
+    {
+     "label": "Billing City",
+     "api": "BillingCity",
+     "type": "string"
+    },
+    {
+     "label": "Billing State/Province",
+     "api": "BillingState",
+     "type": "string"
+    },
+    {
+     "label": "Billing Zip/Postal Code",
+     "api": "BillingPostalCode",
+     "type": "string"
+    },
+    {
+     "label": "Billing Country",
+     "api": "BillingCountry",
+     "type": "string"
+    },
+    {
+     "label": "Billing Latitude",
+     "api": "BillingLatitude",
+     "type": "double"
+    },
+    {
+     "label": "Billing Longitude",
+     "api": "BillingLongitude",
+     "type": "double"
+    },
+    {
+     "label": "Billing Geocode Accuracy",
+     "api": "BillingGeocodeAccuracy",
+     "type": "picklist"
+    },
+    {
+     "label": "Billing Address",
+     "api": "BillingAddress",
+     "type": "address"
+    },
+    {
+     "label": "Shipping Street",
+     "api": "ShippingStreet",
+     "type": "textarea"
+    },
+    {
+     "label": "Shipping City",
+     "api": "ShippingCity",
+     "type": "string"
+    },
+    {
+     "label": "Shipping State/Province",
+     "api": "ShippingState",
+     "type": "string"
+    },
+    {
+     "label": "Shipping Zip/Postal Code",
+     "api": "ShippingPostalCode",
+     "type": "string"
+    },
+    {
+     "label": "Shipping Country",
+     "api": "ShippingCountry",
+     "type": "string"
+    },
+    {
+     "label": "Shipping Latitude",
+     "api": "ShippingLatitude",
+     "type": "double"
+    },
+    {
+     "label": "Shipping Longitude",
+     "api": "ShippingLongitude",
+     "type": "double"
+    },
+    {
+     "label": "Shipping Geocode Accuracy",
+     "api": "ShippingGeocodeAccuracy",
+     "type": "picklist"
+    },
+    {
+     "label": "Shipping Address",
+     "api": "ShippingAddress",
+     "type": "address"
+    },
+    {
+     "label": "Account Phone",
+     "api": "Phone",
+     "type": "phone"
+    },
+    {
+     "label": "Account Fax",
+     "api": "Fax",
+     "type": "phone"
+    },
+    {
+     "label": "Account Number",
+     "api": "AccountNumber",
+     "type": "string"
+    },
+    {
+     "label": "Website",
+     "api": "Website",
+     "type": "url"
+    },
+    {
+     "label": "Photo URL",
+     "api": "PhotoUrl",
+     "type": "url"
+    },
+    {
+     "label": "SIC Code",
+     "api": "Sic",
+     "type": "string"
+    },
+    {
+     "label": "Industry",
+     "api": "Industry",
+     "type": "picklist"
+    },
+    {
+     "label": "Annual Revenue",
+     "api": "AnnualRevenue",
+     "type": "currency"
+    },
+    {
+     "label": "Employees",
+     "api": "NumberOfEmployees",
+     "type": "int"
+    },
+    {
+     "label": "Ownership",
+     "api": "Ownership",
+     "type": "picklist"
+    },
+    {
+     "label": "Ticker Symbol",
+     "api": "TickerSymbol",
+     "type": "string"
+    },
+    {
+     "label": "Account Description",
+     "api": "Description",
+     "type": "textarea"
+    },
+    {
+     "label": "Account Rating",
+     "api": "Rating",
+     "type": "picklist"
+    },
+    {
+     "label": "Account Site",
+     "api": "Site",
+     "type": "string"
+    },
+    {
+     "label": "Account Currency",
+     "api": "CurrencyIsoCode",
+     "type": "picklist"
+    },
+    {
+     "label": "Owner ID",
+     "api": "OwnerId",
+     "type": "reference"
+    },
+    {
+     "label": "Created Date",
+     "api": "CreatedDate",
+     "type": "datetime"
+    },
+    {
+     "label": "Created By ID",
+     "api": "CreatedById",
+     "type": "reference"
+    },
+    {
+     "label": "Last Modified Date",
+     "api": "LastModifiedDate",
+     "type": "datetime"
+    },
+    {
+     "label": "Last Modified By ID",
+     "api": "LastModifiedById",
+     "type": "reference"
+    },
+    {
+     "label": "System Modstamp",
+     "api": "SystemModstamp",
+     "type": "datetime"
+    },
+    {
+     "label": "Last Activity",
+     "api": "LastActivityDate",
+     "type": "date"
+    },
+    {
+     "label": "May Edit",
+     "api": "MayEdit",
+     "type": "boolean"
+    },
+    {
+     "label": "Is Locked",
+     "api": "IsLocked",
+     "type": "boolean"
+    },
+    {
+     "label": "Last Viewed Date",
+     "api": "LastViewedDate",
+     "type": "datetime"
+    },
+    {
+     "label": "Last Referenced Date",
+     "api": "LastReferencedDate",
+     "type": "datetime"
+    },
+    {
+     "label": "Exclude from territory assignment rules",
+     "api": "IsExcludedFromRealign",
+     "type": "boolean"
+    },
+    {
+     "label": "Active",
+     "api": "IsActive",
+     "type": "boolean"
+    },
+    {
+     "label": "Effective Date",
+     "api": "EffectiveDate",
+     "type": "datetime"
+    },
+    {
+     "label": "End Date",
+     "api": "EndDate",
+     "type": "datetime"
+    },
+    {
+     "label": "Source System ID",
+     "api": "SourceSystemIdentifier",
+     "type": "string"
+    },
+    {
+     "label": "Source System Modified",
+     "api": "SourceSystemModifiedDate",
+     "type": "datetime"
+    },
+    {
+     "label": "Partner Account",
+     "api": "IsPartner",
+     "type": "boolean"
+    },
+    {
+     "label": "Customer Portal Account",
+     "api": "IsCustomerPortal",
+     "type": "boolean"
+    },
+    {
+     "label": "Contact ID",
+     "api": "PersonContactId",
+     "type": "reference"
+    },
+    {
+     "label": "Is Person Account",
+     "api": "IsPersonAccount",
+     "type": "boolean"
+    },
+    {
+     "label": "Channel Program Name",
+     "api": "ChannelProgramName",
+     "type": "string"
+    },
+    {
+     "label": "Channel Program Level Name",
+     "api": "ChannelProgramLevelName",
+     "type": "string"
+    },
+    {
+     "label": "Mailing Street",
+     "api": "PersonMailingStreet",
+     "type": "textarea"
+    },
+    {
+     "label": "Mailing City",
+     "api": "PersonMailingCity",
+     "type": "string"
+    },
+    {
+     "label": "Mailing State/Province",
+     "api": "PersonMailingState",
+     "type": "string"
+    },
+    {
+     "label": "Mailing Zip/Postal Code",
+     "api": "PersonMailingPostalCode",
+     "type": "string"
+    },
+    {
+     "label": "Mailing Country",
+     "api": "PersonMailingCountry",
+     "type": "string"
+    },
+    {
+     "label": "Mailing Latitude",
+     "api": "PersonMailingLatitude",
+     "type": "double"
+    },
+    {
+     "label": "Mailing Longitude",
+     "api": "PersonMailingLongitude",
+     "type": "double"
+    },
+    {
+     "label": "Mailing Geocode Accuracy",
+     "api": "PersonMailingGeocodeAccuracy",
+     "type": "picklist"
+    },
+    {
+     "label": "Mailing Address",
+     "api": "PersonMailingAddress",
+     "type": "address"
+    },
+    {
+     "label": "Other Street",
+     "api": "PersonOtherStreet",
+     "type": "textarea"
+    },
+    {
+     "label": "Other City",
+     "api": "PersonOtherCity",
+     "type": "string"
+    },
+    {
+     "label": "Other State/Province",
+     "api": "PersonOtherState",
+     "type": "string"
+    },
+    {
+     "label": "Other Zip/Postal Code",
+     "api": "PersonOtherPostalCode",
+     "type": "string"
+    },
+    {
+     "label": "Other Country",
+     "api": "PersonOtherCountry",
+     "type": "string"
+    }
+   ]
+  },
+  "Opportunity": {
+   "label": "Engagement",
+   "fields": [
+    {
+     "label": "Engagement ID",
+     "api": "Id",
+     "type": "id"
+    },
+    {
+     "label": "Deleted",
+     "api": "IsDeleted",
+     "type": "boolean"
+    },
+    {
+     "label": "Account ID",
+     "api": "AccountId",
+     "type": "reference"
+    },
+    {
+     "label": "Engagement Record Type",
+     "api": "RecordTypeId",
+     "type": "reference"
+    },
+    {
+     "label": "Private",
+     "api": "IsPrivate",
+     "type": "boolean"
+    },
+    {
+     "label": "Engagement Name",
+     "api": "Name",
+     "type": "string"
+    },
+    {
+     "label": "Description",
+     "api": "Description",
+     "type": "textarea"
+    },
+    {
+     "label": "Stage",
+     "api": "StageName",
+     "type": "picklist"
+    },
+    {
+     "label": "Amount",
+     "api": "Amount",
+     "type": "currency"
+    },
+    {
+     "label": "Probability (%)",
+     "api": "Probability",
+     "type": "percent"
+    },
+    {
+     "label": "Expected Amount",
+     "api": "ExpectedRevenue",
+     "type": "currency"
+    },
+    {
+     "label": "Quantity",
+     "api": "TotalOpportunityQuantity",
+     "type": "double"
+    },
+    {
+     "label": "Close Date",
+     "api": "CloseDate",
+     "type": "date"
+    },
+    {
+     "label": "Engagement Type",
+     "api": "Type",
+     "type": "picklist"
+    },
+    {
+     "label": "Next Step",
+     "api": "NextStep",
+     "type": "string"
+    },
+    {
+     "label": "Lead Source",
+     "api": "LeadSource",
+     "type": "picklist"
+    },
+    {
+     "label": "Referral Code",
+     "api": "ReferralCode",
+     "type": "string"
+    },
+    {
+     "label": "Closed",
+     "api": "IsClosed",
+     "type": "boolean"
+    },
+    {
+     "label": "Won",
+     "api": "IsWon",
+     "type": "boolean"
+    },
+    {
+     "label": "Forecast Category",
+     "api": "ForecastCategory",
+     "type": "picklist"
+    },
+    {
+     "label": "Forecast Category",
+     "api": "ForecastCategoryName",
+     "type": "picklist"
+    },
+    {
+     "label": "Engagement Currency",
+     "api": "CurrencyIsoCode",
+     "type": "picklist"
+    },
+    {
+     "label": "Campaign ID",
+     "api": "CampaignId",
+     "type": "reference"
+    },
+    {
+     "label": "Has Line Item",
+     "api": "HasOpportunityLineItem",
+     "type": "boolean"
+    },
+    {
+     "label": "Is Split",
+     "api": "IsSplit",
+     "type": "boolean"
+    },
+    {
+     "label": "Price Book ID",
+     "api": "Pricebook2Id",
+     "type": "reference"
+    },
+    {
+     "label": "Engagement Owner",
+     "api": "OwnerId",
+     "type": "reference"
+    },
+    {
+     "label": "Territory ID",
+     "api": "Territory2Id",
+     "type": "reference"
+    },
+    {
+     "label": "Exclude from the territory assignment filter logic",
+     "api": "IsExcludedFromTerritory2Filter",
+     "type": "boolean"
+    },
+    {
+     "label": "Created Date",
+     "api": "CreatedDate",
+     "type": "datetime"
+    },
+    {
+     "label": "Age",
+     "api": "AgeInDays",
+     "type": "int"
+    },
+    {
+     "label": "Created By ID",
+     "api": "CreatedById",
+     "type": "reference"
+    },
+    {
+     "label": "Last Modified Date",
+     "api": "LastModifiedDate",
+     "type": "datetime"
+    },
+    {
+     "label": "Last Modified By ID",
+     "api": "LastModifiedById",
+     "type": "reference"
+    },
+    {
+     "label": "System Modstamp",
+     "api": "SystemModstamp",
+     "type": "datetime"
+    },
+    {
+     "label": "Last Activity",
+     "api": "LastActivityDate",
+     "type": "date"
+    },
+    {
+     "label": "Recent Activity",
+     "api": "LastActivityInDays",
+     "type": "int"
+    },
+    {
+     "label": "Push Count",
+     "api": "PushCount",
+     "type": "int"
+    },
+    {
+     "label": "Last Stage Change Date",
+     "api": "LastStageChangeDate",
+     "type": "datetime"
+    },
+    {
+     "label": "Days In Stage",
+     "api": "LastStageChangeInDays",
+     "type": "int"
+    },
+    {
+     "label": "Last Sync Time",
+     "api": "LastSyncTime",
+     "type": "datetime"
+    },
+    {
+     "label": "Fiscal Quarter",
+     "api": "FiscalQuarter",
+     "type": "int"
+    },
+    {
+     "label": "Fiscal Year",
+     "api": "FiscalYear",
+     "type": "int"
+    },
+    {
+     "label": "Fiscal Period",
+     "api": "Fiscal",
+     "type": "string"
+    },
+    {
+     "label": "Contact ID",
+     "api": "ContactId",
+     "type": "reference"
+    },
+    {
+     "label": "Source ID",
+     "api": "SourceId",
+     "type": "reference"
+    },
+    {
+     "label": "May Edit",
+     "api": "MayEdit",
+     "type": "boolean"
+    },
+    {
+     "label": "Is Locked",
+     "api": "IsLocked",
+     "type": "boolean"
+    },
+    {
+     "label": "Last Viewed Date",
+     "api": "LastViewedDate",
+     "type": "datetime"
+    },
+    {
+     "label": "Last Referenced Date",
+     "api": "LastReferencedDate",
+     "type": "datetime"
+    },
+    {
+     "label": "Partner Account ID",
+     "api": "PartnerAccountId",
+     "type": "reference"
+    },
+    {
+     "label": "Quote ID",
+     "api": "SyncedQuoteId",
+     "type": "reference"
+    },
+    {
+     "label": "Contract ID",
+     "api": "ContractId",
+     "type": "reference"
+    },
+    {
+     "label": "Has Open Activity",
+     "api": "HasOpenActivity",
+     "type": "boolean"
+    },
+    {
+     "label": "Has Overdue Task",
+     "api": "HasOverdueTask",
+     "type": "boolean"
+    },
+    {
+     "label": "Opportunity Score",
+     "api": "IqScore",
+     "type": "int"
+    },
+    {
+     "label": "Engagement History ID",
+     "api": "LastAmountChangedHistoryId",
+     "type": "reference"
+    },
+    {
+     "label": "Engagement History ID",
+     "api": "LastCloseDateChangedHistoryId",
+     "type": "reference"
+    },
+    {
+     "label": "Important",
+     "api": "IsPriorityRecord",
+     "type": "boolean"
+    },
+    {
+     "label": "Opportunity Score ID",
+     "api": "OpportunityScoreId",
+     "type": "reference"
+    },
+    {
+     "label": "External ID",
+     "api": "External_ID__c",
+     "type": "string"
+    },
+    {
+     "label": "CloseDate db days",
+     "api": "db_days_CloseDate__c",
+     "type": "double"
+    },
+    {
+     "label": "Closing Countdown",
+     "api": "CloseDate_TODAY__c",
+     "type": "double"
+    },
+    {
+     "label": "Is B2BMA Plus Data",
+     "api": "SDO_Pardot_Is_B2BMA_Plus_Data__c",
+     "type": "boolean"
+    },
+    {
+     "label": "Close_Plan_Quip",
+     "api": "SDO_Quip_Close_Plan_Quip__c",
+     "type": "url"
+    },
+    {
+     "label": "Discount %",
+     "api": "SDO_Sales_Discount__c",
+     "type": "percent"
+    },
+    {
+     "label": "Partner Owner",
+     "api": "SDO_Sales_Partner_Owner__c",
+     "type": "reference"
+    },
+    {
+     "label": "Primary Contact",
+     "api": "SDO_Sales_Primary_Contact__c",
+     "type": "reference"
+    },
+    {
+     "label": "Reason Lost",
+     "api": "SDO_Sales_Reason_Lost__c",
+     "type": "picklist"
+    },
+    {
+     "label": "Stalled Opportunity",
+     "api": "SDO_Sales_Stalled_Opportunity__c",
+     "type": "boolean"
+    },
+    {
+     "label": "Winning Competitor",
+     "api": "SDO_Sales_Winning_Competitor__c",
+     "type": "picklist"
+    },
+    {
+     "label": "Status Value",
+     "api": "SDO_Sales_Status_Value__c",
+     "type": "string"
+    },
+    {
+     "label": "Created Date",
+     "api": "DateTimeCreated__c",
+     "type": "datetime"
+    },
+    {
+     "label": "ED Leading Causes",
+     "api": "ED_Leading_Causes__c",
+     "type": "textarea"
+    },
+    {
+     "label": "ED Predicted Time to Close",
+     "api": "ED_Outcome__c",
+     "type": "double"
+    },
+    {
+     "label": "ED Prescription",
+     "api": "ED_Prescription__c",
+     "type": "textarea"
+    },
+    {
+     "label": "Executive Meeting",
+     "api": "Exec_Meeting__c",
+     "type": "boolean"
+    },
+    {
+     "label": "Interactive Demo",
+     "api": "Interactive_Demo__c",
+     "type": "boolean"
+    },
+    {
+     "label": "ED Close Date Delta",
+     "api": "ED_Close_Date_Delta__c",
+     "type": "double"
+    },
+    {
+     "label": "ED Predicted Close Date",
+     "api": "ED_Predicted_Close_Date__c",
+     "type": "date"
+    }
+   ]
+  },
+  "Contact": {
+   "label": "Contact",
+   "fields": [
+    {
+     "label": "Contact ID",
+     "api": "Id",
+     "type": "id"
+    },
+    {
+     "label": "Deleted",
+     "api": "IsDeleted",
+     "type": "boolean"
+    },
+    {
+     "label": "Master Record ID",
+     "api": "MasterRecordId",
+     "type": "reference"
+    },
+    {
+     "label": "Account ID",
+     "api": "AccountId",
+     "type": "reference"
+    },
+    {
+     "label": "Is Person Account",
+     "api": "IsPersonAccount",
+     "type": "boolean"
+    },
+    {
+     "label": "Last Name",
+     "api": "LastName",
+     "type": "string"
+    },
+    {
+     "label": "First Name",
+     "api": "FirstName",
+     "type": "string"
+    },
+    {
+     "label": "Salutation",
+     "api": "Salutation",
+     "type": "picklist"
+    },
+    {
+     "label": "Full Name",
+     "api": "Name",
+     "type": "string"
+    },
+    {
+     "label": "Record Type ID",
+     "api": "RecordTypeId",
+     "type": "reference"
+    },
+    {
+     "label": "Other Street",
+     "api": "OtherStreet",
+     "type": "textarea"
+    },
+    {
+     "label": "Other City",
+     "api": "OtherCity",
+     "type": "string"
+    },
+    {
+     "label": "Other State/Province",
+     "api": "OtherState",
+     "type": "string"
+    },
+    {
+     "label": "Other Zip/Postal Code",
+     "api": "OtherPostalCode",
+     "type": "string"
+    },
+    {
+     "label": "Other Country",
+     "api": "OtherCountry",
+     "type": "string"
+    },
+    {
+     "label": "Other Latitude",
+     "api": "OtherLatitude",
+     "type": "double"
+    },
+    {
+     "label": "Other Longitude",
+     "api": "OtherLongitude",
+     "type": "double"
+    },
+    {
+     "label": "Other Geocode Accuracy",
+     "api": "OtherGeocodeAccuracy",
+     "type": "picklist"
+    },
+    {
+     "label": "Other Address",
+     "api": "OtherAddress",
+     "type": "address"
+    },
+    {
+     "label": "Mailing Street",
+     "api": "MailingStreet",
+     "type": "textarea"
+    },
+    {
+     "label": "Mailing City",
+     "api": "MailingCity",
+     "type": "string"
+    },
+    {
+     "label": "Mailing State/Province",
+     "api": "MailingState",
+     "type": "string"
+    },
+    {
+     "label": "Mailing Zip/Postal Code",
+     "api": "MailingPostalCode",
+     "type": "string"
+    },
+    {
+     "label": "Mailing Country",
+     "api": "MailingCountry",
+     "type": "string"
+    },
+    {
+     "label": "Mailing Latitude",
+     "api": "MailingLatitude",
+     "type": "double"
+    },
+    {
+     "label": "Mailing Longitude",
+     "api": "MailingLongitude",
+     "type": "double"
+    },
+    {
+     "label": "Mailing Geocode Accuracy",
+     "api": "MailingGeocodeAccuracy",
+     "type": "picklist"
+    },
+    {
+     "label": "Mailing Address",
+     "api": "MailingAddress",
+     "type": "address"
+    },
+    {
+     "label": "Business Phone",
+     "api": "Phone",
+     "type": "phone"
+    },
+    {
+     "label": "Business Fax",
+     "api": "Fax",
+     "type": "phone"
+    },
+    {
+     "label": "Mobile Phone",
+     "api": "MobilePhone",
+     "type": "phone"
+    },
+    {
+     "label": "Home Phone",
+     "api": "HomePhone",
+     "type": "phone"
+    },
+    {
+     "label": "Other Phone",
+     "api": "OtherPhone",
+     "type": "phone"
+    },
+    {
+     "label": "Asst. Phone",
+     "api": "AssistantPhone",
+     "type": "phone"
+    },
+    {
+     "label": "Reports To ID",
+     "api": "ReportsToId",
+     "type": "reference"
+    },
+    {
+     "label": "Email",
+     "api": "Email",
+     "type": "email"
+    },
+    {
+     "label": "Title",
+     "api": "Title",
+     "type": "string"
+    },
+    {
+     "label": "Department",
+     "api": "Department",
+     "type": "string"
+    },
+    {
+     "label": "Assistant's Name",
+     "api": "AssistantName",
+     "type": "string"
+    },
+    {
+     "label": "Lead Source",
+     "api": "LeadSource",
+     "type": "picklist"
+    },
+    {
+     "label": "Birthdate",
+     "api": "Birthdate",
+     "type": "date"
+    },
+    {
+     "label": "Contact Description",
+     "api": "Description",
+     "type": "textarea"
+    },
+    {
+     "label": "Contact Currency",
+     "api": "CurrencyIsoCode",
+     "type": "picklist"
+    },
+    {
+     "label": "Owner ID",
+     "api": "OwnerId",
+     "type": "reference"
+    },
+    {
+     "label": "Email Opt Out",
+     "api": "HasOptedOutOfEmail",
+     "type": "boolean"
+    },
+    {
+     "label": "Fax Opt Out",
+     "api": "HasOptedOutOfFax",
+     "type": "boolean"
+    },
+    {
+     "label": "Do Not Call",
+     "api": "DoNotCall",
+     "type": "boolean"
+    },
+    {
+     "label": "Allow Customer Portal Self-Registration",
+     "api": "CanAllowPortalSelfReg",
+     "type": "boolean"
+    },
+    {
+     "label": "Created Date",
+     "api": "CreatedDate",
+     "type": "datetime"
+    },
+    {
+     "label": "Created By ID",
+     "api": "CreatedById",
+     "type": "reference"
+    },
+    {
+     "label": "Last Modified Date",
+     "api": "LastModifiedDate",
+     "type": "datetime"
+    },
+    {
+     "label": "Last Modified By ID",
+     "api": "LastModifiedById",
+     "type": "reference"
+    },
+    {
+     "label": "System Modstamp",
+     "api": "SystemModstamp",
+     "type": "datetime"
+    },
+    {
+     "label": "Last Activity",
+     "api": "LastActivityDate",
+     "type": "date"
+    },
+    {
+     "label": "Last Stay-in-Touch Request Date",
+     "api": "LastCURequestDate",
+     "type": "datetime"
+    },
+    {
+     "label": "Last Stay-in-Touch Save Date",
+     "api": "LastCUUpdateDate",
+     "type": "datetime"
+    },
+    {
+     "label": "May Edit",
+     "api": "MayEdit",
+     "type": "boolean"
+    },
+    {
+     "label": "Is Locked",
+     "api": "IsLocked",
+     "type": "boolean"
+    },
+    {
+     "label": "Last Viewed Date",
+     "api": "LastViewedDate",
+     "type": "datetime"
+    },
+    {
+     "label": "Last Referenced Date",
+     "api": "LastReferencedDate",
+     "type": "datetime"
+    },
+    {
+     "label": "Email Bounced Reason",
+     "api": "EmailBouncedReason",
+     "type": "string"
+    },
+    {
+     "label": "Email Bounced Date",
+     "api": "EmailBouncedDate",
+     "type": "datetime"
+    },
+    {
+     "label": "Is Email Bounced",
+     "api": "IsEmailBounced",
+     "type": "boolean"
+    },
+    {
+     "label": "Photo URL",
+     "api": "PhotoUrl",
+     "type": "url"
+    },
+    {
+     "label": "Data.com Key",
+     "api": "Jigsaw",
+     "type": "string"
+    },
+    {
+     "label": "Jigsaw Contact ID",
+     "api": "JigsawContactId",
+     "type": "string"
+    },
+    {
+     "label": "Individual ID",
+     "api": "IndividualId",
+     "type": "reference"
+    },
+    {
+     "label": "Marital Status",
+     "api": "MaritalStatus",
+     "type": "picklist"
+    },
+    {
+     "label": "Gender",
+     "api": "Gender",
+     "type": "picklist"
+    },
+    {
+     "label": "Deceased Date",
+     "api": "DeceasedDate",
+     "type": "datetime"
+    },
+    {
+     "label": "Multiple Birth Sequence",
+     "api": "SequenceInMultipleBirth",
+     "type": "int"
+    },
+    {
+     "label": "Pronouns",
+     "api": "Pronouns",
+     "type": "picklist"
+    },
+    {
+     "label": "Gender Identity",
+     "api": "GenderIdentity",
+     "type": "picklist"
+    },
+    {
+     "label": "Privacy Hold",
+     "api": "HasPrivacyHold",
+     "type": "boolean"
+    },
+    {
+     "label": "Behavior Score ID",
+     "api": "EngagementScoreId",
+     "type": "reference"
+    },
+    {
+     "label": "Important",
+     "api": "IsPriorityRecord",
+     "type": "boolean"
+    },
+    {
+     "label": "Creation Source",
+     "api": "ContactSource",
+     "type": "picklist"
+    },
+    {
+     "label": "Seniority Level",
+     "api": "TitleType",
+     "type": "picklist"
+    },
+    {
+     "label": "Department Group",
+     "api": "DepartmentGroup",
+     "type": "picklist"
+    },
+    {
+     "label": "Buyer Attributes",
+     "api": "BuyerAttributes",
+     "type": "multipicklist"
+    }
+   ]
+  },
+  "Lead": {
+   "label": "Lead",
+   "fields": [
+    {
+     "label": "Lead ID",
+     "api": "Id",
+     "type": "id"
+    },
+    {
+     "label": "Deleted",
+     "api": "IsDeleted",
+     "type": "boolean"
+    },
+    {
+     "label": "Master Record ID",
+     "api": "MasterRecordId",
+     "type": "reference"
+    },
+    {
+     "label": "Last Name",
+     "api": "LastName",
+     "type": "string"
+    },
+    {
+     "label": "First Name",
+     "api": "FirstName",
+     "type": "string"
+    },
+    {
+     "label": "Salutation",
+     "api": "Salutation",
+     "type": "picklist"
+    },
+    {
+     "label": "Full Name",
+     "api": "Name",
+     "type": "string"
+    },
+    {
+     "label": "Record Type ID",
+     "api": "RecordTypeId",
+     "type": "reference"
+    },
+    {
+     "label": "Title",
+     "api": "Title",
+     "type": "string"
+    },
+    {
+     "label": "Company",
+     "api": "Company",
+     "type": "string"
+    },
+    {
+     "label": "Street",
+     "api": "Street",
+     "type": "textarea"
+    },
+    {
+     "label": "City",
+     "api": "City",
+     "type": "string"
+    },
+    {
+     "label": "State/Province",
+     "api": "State",
+     "type": "string"
+    },
+    {
+     "label": "Zip/Postal Code",
+     "api": "PostalCode",
+     "type": "string"
+    },
+    {
+     "label": "Country",
+     "api": "Country",
+     "type": "string"
+    },
+    {
+     "label": "Latitude",
+     "api": "Latitude",
+     "type": "double"
+    },
+    {
+     "label": "Longitude",
+     "api": "Longitude",
+     "type": "double"
+    },
+    {
+     "label": "Geocode Accuracy",
+     "api": "GeocodeAccuracy",
+     "type": "picklist"
+    },
+    {
+     "label": "Address",
+     "api": "Address",
+     "type": "address"
+    },
+    {
+     "label": "Phone",
+     "api": "Phone",
+     "type": "phone"
+    },
+    {
+     "label": "Mobile Phone",
+     "api": "MobilePhone",
+     "type": "phone"
+    },
+    {
+     "label": "Fax",
+     "api": "Fax",
+     "type": "phone"
+    },
+    {
+     "label": "Email",
+     "api": "Email",
+     "type": "email"
+    },
+    {
+     "label": "Website",
+     "api": "Website",
+     "type": "url"
+    },
+    {
+     "label": "Photo URL",
+     "api": "PhotoUrl",
+     "type": "url"
+    },
+    {
+     "label": "Description",
+     "api": "Description",
+     "type": "textarea"
+    },
+    {
+     "label": "Lead Source",
+     "api": "LeadSource",
+     "type": "picklist"
+    },
+    {
+     "label": "Status",
+     "api": "Status",
+     "type": "picklist"
+    },
+    {
+     "label": "Industry",
+     "api": "Industry",
+     "type": "picklist"
+    },
+    {
+     "label": "Rating",
+     "api": "Rating",
+     "type": "picklist"
+    },
+    {
+     "label": "Lead Currency",
+     "api": "CurrencyIsoCode",
+     "type": "picklist"
+    },
+    {
+     "label": "Annual Revenue",
+     "api": "AnnualRevenue",
+     "type": "currency"
+    },
+    {
+     "label": "Employees",
+     "api": "NumberOfEmployees",
+     "type": "int"
+    },
+    {
+     "label": "Owner ID",
+     "api": "OwnerId",
+     "type": "reference"
+    },
+    {
+     "label": "Email Opt Out",
+     "api": "HasOptedOutOfEmail",
+     "type": "boolean"
+    },
+    {
+     "label": "Converted",
+     "api": "IsConverted",
+     "type": "boolean"
+    },
+    {
+     "label": "Converted Date",
+     "api": "ConvertedDate",
+     "type": "date"
+    },
+    {
+     "label": "Converted Account ID",
+     "api": "ConvertedAccountId",
+     "type": "reference"
+    },
+    {
+     "label": "Converted Contact ID",
+     "api": "ConvertedContactId",
+     "type": "reference"
+    },
+    {
+     "label": "Converted Engagement ID",
+     "api": "ConvertedOpportunityId",
+     "type": "reference"
+    },
+    {
+     "label": "Unread By Owner",
+     "api": "IsUnreadByOwner",
+     "type": "boolean"
+    },
+    {
+     "label": "Created Date",
+     "api": "CreatedDate",
+     "type": "datetime"
+    },
+    {
+     "label": "Created By ID",
+     "api": "CreatedById",
+     "type": "reference"
+    },
+    {
+     "label": "Last Modified Date",
+     "api": "LastModifiedDate",
+     "type": "datetime"
+    },
+    {
+     "label": "Last Modified By ID",
+     "api": "LastModifiedById",
+     "type": "reference"
+    },
+    {
+     "label": "System Modstamp",
+     "api": "SystemModstamp",
+     "type": "datetime"
+    },
+    {
+     "label": "Last Activity",
+     "api": "LastActivityDate",
+     "type": "date"
+    },
+    {
+     "label": "Do Not Call",
+     "api": "DoNotCall",
+     "type": "boolean"
+    },
+    {
+     "label": "Fax Opt Out",
+     "api": "HasOptedOutOfFax",
+     "type": "boolean"
+    },
+    {
+     "label": "May Edit",
+     "api": "MayEdit",
+     "type": "boolean"
+    },
+    {
+     "label": "Is Locked",
+     "api": "IsLocked",
+     "type": "boolean"
+    },
+    {
+     "label": "Last Viewed Date",
+     "api": "LastViewedDate",
+     "type": "datetime"
+    },
+    {
+     "label": "Last Referenced Date",
+     "api": "LastReferencedDate",
+     "type": "datetime"
+    },
+    {
+     "label": "Last Transfer Date",
+     "api": "LastTransferDate",
+     "type": "date"
+    },
+    {
+     "label": "Partner Account ID",
+     "api": "PartnerAccountId",
+     "type": "reference"
+    },
+    {
+     "label": "Data.com Key",
+     "api": "Jigsaw",
+     "type": "string"
+    },
+    {
+     "label": "Jigsaw Contact ID",
+     "api": "JigsawContactId",
+     "type": "string"
+    },
+    {
+     "label": "Email Bounced Reason",
+     "api": "EmailBouncedReason",
+     "type": "string"
+    },
+    {
+     "label": "Email Bounced Date",
+     "api": "EmailBouncedDate",
+     "type": "datetime"
+    },
+    {
+     "label": "Individual ID",
+     "api": "IndividualId",
+     "type": "reference"
+    },
+    {
+     "label": "Referral Code",
+     "api": "ReferralCode",
+     "type": "string"
+    },
+    {
+     "label": "Pronouns",
+     "api": "Pronouns",
+     "type": "picklist"
+    },
+    {
+     "label": "Gender Identity",
+     "api": "GenderIdentity",
+     "type": "picklist"
+    },
+    {
+     "label": "Privacy Hold",
+     "api": "HasPrivacyHold",
+     "type": "boolean"
+    },
+    {
+     "label": "Behavior Score ID",
+     "api": "EngagementScoreId",
+     "type": "reference"
+    },
+    {
+     "label": "Important",
+     "api": "IsPriorityRecord",
+     "type": "boolean"
+    },
+    {
+     "label": "External ID",
+     "api": "External_ID__c",
+     "type": "string"
+    },
+    {
+     "label": "Decision Timeframe",
+     "api": "SDO_Sales_Decision_Timeframe__c",
+     "type": "picklist"
+    },
+    {
+     "label": "Has Budget",
+     "api": "SDO_Sales_Has_Budget__c",
+     "type": "boolean"
+    },
+    {
+     "label": "Decision Maker",
+     "api": "SDO_Sales_Know_Decision_Maker__c",
+     "type": "boolean"
+    },
+    {
+     "label": "Product Interest",
+     "api": "SDO_Sales_Product_Interest__c",
+     "type": "picklist"
+    },
+    {
+     "label": "Project Defined",
+     "api": "SDO_Sales_Project_Defined__c",
+     "type": "boolean"
+    },
+    {
+     "label": "Lead Quality",
+     "api": "SDO_Sales_Lead_Quality__c",
+     "type": "string"
+    },
+    {
+     "label": "Total Score",
+     "api": "SDO_Sales_Lead_Total__c",
+     "type": "double"
+    },
+    {
+     "label": "Decision Maker Score",
+     "api": "Score1__c",
+     "type": "double"
+    },
+    {
+     "label": "Decision Timeframe Score",
+     "api": "Score2__c",
+     "type": "double"
+    },
+    {
+     "label": "Project Defined Score",
+     "api": "Score3__c",
+     "type": "double"
+    },
+    {
+     "label": "Budget Score",
+     "api": "Score4__c",
+     "type": "double"
+    },
+    {
+     "label": "Maps Assignment Rule",
+     "api": "maps__AssignmentRule__c",
+     "type": "reference"
+    },
+    {
+     "label": "Opt in for SMS Messages",
+     "api": "Opt_in_for_SMS__c",
+     "type": "boolean"
+    }
+   ]
+  }
+ }
+}

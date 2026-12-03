@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.env
+.env.local
+*.log
+.sf/
+.sfdx/
+__pycache__/

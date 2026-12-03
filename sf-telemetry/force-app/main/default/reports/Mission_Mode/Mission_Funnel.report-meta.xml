@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Report xmlns="http://soap.sforce.com/2006/04/metadata">
+    <chart><chartSummaries><axisBinding>y</axisBinding><column>RowCount</column></chartSummaries><chartType>HorizontalBar</chartType><groupingColumn>Mission_Event__c.Mission__c</groupingColumn><title>Mission Funnel</title></chart>
+    <columns><field>Mission_Event__c.Session_Key__c</field></columns>
+    <columns><field>Mission_Event__c.Goal__c</field></columns>
+    <columns><field>Mission_Event__c.Elapsed_Seconds__c</field></columns>
+    <description>Goals and missions completed, by mission.</description>
+    <format>Summary</format>
+    <groupingsDown><dateGranularity>Day</dateGranularity><field>Mission_Event__c.Mission__c</field><sortOrder>Asc</sortOrder></groupingsDown>
+    <filter><criteriaItems><column>Mission_Event__c.Type__c</column><operator>equals</operator><value>goal_complete,mission_complete</value></criteriaItems></filter>
+    <name>Mission Funnel</name>
+    <params><name>co</name><value>1</value></params>
+    <reportType>CustomEntity$Mission_Event__c</reportType>
+    <scope>organization</scope>
+    <showDetails>false</showDetails>
+    <showGrandTotal>true</showGrandTotal>
+    <showSubTotals>true</showSubTotals>
+    
+</Report>
