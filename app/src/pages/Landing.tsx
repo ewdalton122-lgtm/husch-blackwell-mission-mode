@@ -11,6 +11,11 @@ const ICONS: Record<string, JSX.Element> = {
   target: <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#e8a33d" strokeWidth="1.8" strokeLinecap="round"><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="5" /><circle cx="12" cy="12" r="1.4" fill="#e8a33d" /></svg>,
   spark: <svg viewBox="0 0 24 24" width="24" height="24" fill="#7fd6b9"><path d="M12 2.5l1.9 5.6 5.6 1.9-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.9z" /><path d="M18.5 15l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z" opacity=".7" /></svg>,
 };
+const WHY_ICONS: Record<string, JSX.Element> = {
+  clock: <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#e8a33d" strokeWidth="1.8" strokeLinecap="round"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3.5 2" /></svg>,
+  layers: <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#9fd0ff" strokeWidth="1.8" strokeLinejoin="round"><path d="M12 3l9 5-9 5-9-5z" /><path d="M3 13l9 5 9-5" opacity=".75" /><path d="M3 17.5l9 5 9-5" opacity=".45" /></svg>,
+  hand: <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#7fd6b9" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M8 11V5.5a1.5 1.5 0 013 0V10" /><path d="M11 9.5V4a1.5 1.5 0 013 0v6" /><path d="M14 9.5V5.5a1.5 1.5 0 013 0V13" /><path d="M8 11a1.5 1.5 0 00-3 0v2.5c0 4 3 7.5 7 7.5s6-3 6-6.5V11" /></svg>,
+};
 const SCREENS = ['02-world-list', '04-agent-plan', '06-agent-perms', '08-record-with-conflicts'];
 
 function useReveal(root: React.RefObject<HTMLDivElement | null>) {
@@ -48,7 +53,7 @@ export function Landing() {
     <div ref={root} className={`lp ${leaving ? 'leaving' : ''}`} role="main" aria-label="Mission Mode overview">
       <nav className="lp-nav"><div className="lp-wrap">
         <div className="lp-lock"><img className="hb" src={`${B}hb_wordmark.png`} alt="Husch Blackwell" /><span className="x">×</span><img className="sf" src={`${B}sf_logo.png`} alt="Salesforce" /></div>
-        <div className="links"><a onClick={() => scrollTo('what')}>What it is</a><a onClick={() => scrollTo('how')}>How it works</a><a onClick={() => scrollTo('missions')}>Missions</a><a onClick={() => scrollTo('real')}>What's real</a></div>
+        <div className="links"><a onClick={() => scrollTo('why')}>Why it exists</a><a onClick={() => scrollTo('what')}>What it is</a><a onClick={() => scrollTo('how')}>How it works</a><a onClick={() => scrollTo('missions')}>Missions</a><a onClick={() => scrollTo('real')}>What's real</a></div>
         <button className="lp-cta" onClick={enter}>{resumed ? 'Resume' : 'Enter the sandbox'} <span className="arr">→</span></button>
       </div></nav>
 
@@ -71,6 +76,35 @@ export function Landing() {
             <div className="g ok">✓ Open Setup</div><div className="g ok">✓ Ask Agentforce for the fields</div><div className="g cur">▸ Set attorney and staff access</div><div className="g">○ Put the fields on the page</div></div></div>
         </div>
       </div></header>
+
+      {/* why this exists */}
+      <section id="why" className="lp-sec lp-why"><div className="lp-wrap">
+        <div className="lp-why-top lp-rv">
+          <div><div className="lp-kicker">Why this exists</div>
+            <h2>You already know Salesforce <em>can</em> do it. The real question is living with it.</h2></div>
+          <p className="sub">The capability question gets answered quickly. What stays with you is Day 2: who maintains it, how complex it gets over time, and whether a lean applications team can change it without a ticket queue and a consultant on call. This sandbox exists so you can answer that for yourself, hands-on, instead of taking our word for it.</p>
+        </div>
+        <div className="lp-worries">
+          {[['clock', 'Long-term maintenance', 'Every new request becomes a ticket, a consultant and a backlog. Small changes take weeks.',
+             'A partner\'s three-part request handled by one admin, start to finish. A week later, a permission fix in one sentence.'],
+            ['layers', 'Complexity that builds up', 'Changes ripple across dozens of Setup screens, and nobody can say who changed what, or why.',
+             'Agentforce shows you its plan before it builds anything, and every change lands in the audit trail, including which ones the agent made.'],
+            ['hand', 'Hard for non-specialists', 'Only a certified expert can safely touch it, so the people closest to the work wait.',
+             'You type requests in plain English, approve the drafts and click through the rest. No code, no syntax, and you can\'t break anything.']].map(([ic, h, worry, see], i) => (
+            <div key={h} className="lp-worry lp-rv" style={{ transitionDelay: `${i * 100}ms` }}>
+              <div className="w-ic">{WHY_ICONS[ic]}</div><h3>{h}</h3>
+              <div className="w-row worry"><span className="lab">The worry</span><p>{worry}</p></div>
+              <div className="w-arrow" aria-hidden>↓</div>
+              <div className="w-row see"><span className="lab">What you'll try here</span><p>{see}</p></div>
+            </div>))}
+        </div>
+        <div className="lp-why-band lp-rv">
+          <div className="lp-why-flow"><span className="old">Ticket</span><span className="sep">→</span><span className="old">Consultant</span><span className="sep">→</span><span className="old">Weeks</span></div>
+          <div className="lp-why-vs">becomes</div>
+          <div className="lp-why-flow"><span className="new">Ask</span><span className="sep">→</span><span className="new">Approve</span><span className="sep">→</span><span className="new">Done, and logged</span></div>
+          <p>The goal is simple: leave with a real feel for how easy it is to modify, extend and maintain Salesforce, on Day 2, Day 200 and beyond. <b>Run lean. Change fast.</b></p>
+        </div>
+      </div></section>
 
       {/* what it is */}
       <section id="what" className="lp-sec alt"><div className="lp-wrap">
