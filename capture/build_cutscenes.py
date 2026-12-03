@@ -5,6 +5,7 @@ click position / drag source+target / field to type in) and advance to the next 
 are cropped to the main area (x < 1515) so the org's other-company assistant panel never appears.
 """
 import json, os, sys, bisect
+import numpy as np
 from PIL import Image
 
 TAKE = '/workspace/Atlas/hb-day2/rec/take4'
@@ -20,6 +21,22 @@ ft = [(t / 1000.0 - T0) / 1000.0 for t in frames]
 def frame(s):
     i = max(0, min(bisect.bisect_right(ft, s) - 1, len(frames) - 1))
     return Image.open(f'{TAKE}/frames/{frames[i]}.jpg').convert('RGB')
+
+
+def typed_region(t0, t1):
+    """Where did the typed text appear? Diff the screen just before typing with a moment after it starts."""
+    a = np.asarray(frame(t0 - 0.02).convert('L'), dtype=np.int16)
+    for dt in (0.35, 0.6, 1.0, (t1 - t0) + 0.2):
+        b = np.asarray(frame(t0 + dt).convert('L'), dtype=np.int16)
+        m = np.abs(a - b) > 40
+        ys, xs = np.nonzero(m)
+        if len(xs) > 15:
+            # first horizontal band of change = the input line (dropdowns appear below it)
+            y0 = ys.min(); band = (ys >= y0) & (ys <= y0 + 34)
+            bx, by = xs[band], ys[band]
+            x0, x1, yy0, yy1 = int(bx.min()), int(bx.max()), int(by.min()), int(by.max())
+            return {'x': (x0 + x1) / 2, 'y': (yy0 + yy1) / 2, 'w': max(40, x1 - x0 + 30), 'h': max(24, yy1 - yy0 + 18), 'x0': x0}
+    return None
 
 
 TYPED = {  # what the admin typed at each typing step (from the take script)
@@ -60,6 +77,10 @@ SEGMENTS = {
  'report':     {'from': 718.0, 'to': 952.0, 'crop': 1515, 'title': 'Report Builder', 'end_hold': 950.0},
 }
 SKIP = {'auto-update preview'}  # cosmetic toggles we let the sim do for the user
+# steps where the list was re-rendering at the instant of the click: use the settled screen just before
+T_OVERRIDE = {}
+# rows clicked away from their label: move the hotspot onto the visible text
+HOT_OVERRIDE = {'report type: Accounts': {'x': 430}}
 
 
 def actions(a, b):
@@ -71,21 +92,24 @@ def actions(a, b):
         if e['ev'] == 'click' and lab.endswith('(focus)'):
             base = lab[:-8]
             ty = next((x for x in E[i + 1:i + 3] if x['ev'] == 'type' and x.get('label') == base), None)
-            out.append({'kind': 'type', 'label': base, 'x': e['x'], 'y': e['y'], 't': rel(e['tc']) - 0.3,
+            out.append({'kind': 'type', 'label': base, 'x': e['x'], 'y': e['y'], 't': (rel(ty['t0']) - 0.02) if ty else rel(e['tc']) + 0.3,
                         'after': rel(ty['t1']) + 0.4 if ty else rel(e['tc']) + 1.5, 'text': TYPED.get(base, '')})
             i += 2 if ty else 1; continue
         if e['ev'] == 'type':
+            reg = typed_region(rel(e['t0']), rel(e['t1']))
             px = next((o for o in reversed(out) if o['kind'] in ('type', 'click')), None)
-            out.append({'kind': 'type', 'label': lab, 'x': px['x'] if px else 900, 'y': px['y'] if px else 500,
-                        't': rel(e['t0']) - 0.3, 'after': rel(e['t1']) + 0.4, 'text': TYPED.get(lab, '')})
+            hx, hy = (reg['x0'] + 60, reg['y']) if reg else ((px['x'], px['y']) if px else (900, 500))
+            st_ = {'kind': 'type', 'label': lab, 'x': hx, 'y': hy, 't': rel(e['t0']) - 0.02, 'after': rel(e['t1']) + 0.4, 'text': TYPED.get(lab, '')}
+            if reg: st_['box'] = {'w': max(160, reg['w']), 'h': max(30, reg['h'])}
+            out.append(st_)
         elif e['ev'] == 'click':
             if lab not in SKIP:
-                out.append({'kind': 'click', 'label': lab, 'x': e['x'], 'y': e['y'], 't': rel(e['tc']) - 0.35, 'after': rel(e['tc']) + 0.9})
+                out.append({'kind': 'click', 'label': lab, 'x': e['x'], 'y': e['y'], 't': rel(e['tc']) - T_OVERRIDE.get(lab, 0.03), 'after': rel(e['tc']) + 0.9})
         elif e['ev'] == 'drag':
             mv = [m for m in ev if m['ev'] == 'move' and abs(m['to']['x'] - e['sx']) < 1 and abs(m['to']['y'] - e['sy']) < 1 and m['t1'] < e['t']]
             t_start = rel(mv[-1]['t1']) if mv else rel(e['t']) - 4
             out.append({'kind': 'drag', 'label': lab, 'x': e['sx'], 'y': e['sy'], 'tx': e['dxp'], 'ty': e['dyp'],
-                        't': t_start - 0.3, 'after': rel(e['t']) + 0.3})
+                        't': t_start - 0.02, 'after': rel(e['t']) + 0.3})
         elif e['ev'] == 'scroll':
             out.append({'kind': 'scroll', 'label': lab, 'x': 900, 'y': 600, 't': rel(e['t']) - 1.2, 'after': rel(e['t']) + 0.6})
         elif e['ev'] == 'goto' and lab == 'Sales Processes':
@@ -106,12 +130,15 @@ for sid, seg in SEGMENTS.items():
             im = im.crop((0, 0, seg['crop'], 1080))
         fn = f'{k:02d}.webp'; im.save(f'{OUTD}/{sid}/{fn}', 'WEBP', quality=78, method=5)
         hs = {'x': a['x'], 'y': a['y']}
+        hs.update(HOT_OVERRIDE.get(a['label'], {}))
         st = {'img': f'cutscenes/{sid}/{fn}', 'kind': a['kind'], 'label': a['label'], 'hint': HINT.get(a['label'], a['label']),
               'hot': hs, 't': round(a['t'], 2)}
         if a['kind'] == 'drag':
             st['target'] = {'x': a['tx'], 'y': a['ty']}
         if a['kind'] == 'type':
             st['text'] = a['text']
+        if a.get('box'):
+            st['box'] = a['box']
         steps.append(st)
     im = frame(seg['end_hold'])
     if seg['crop']:

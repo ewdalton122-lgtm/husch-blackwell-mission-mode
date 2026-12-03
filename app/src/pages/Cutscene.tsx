@@ -7,8 +7,9 @@ import { Icon } from '../ui/Icon';
 import { DE_HH } from '../state/store';
 
 const BASE = import.meta.env.BASE_URL;
-type Step = { img: string; kind: 'click' | 'type' | 'drag' | 'scroll'; label: string; hint: string; hot: { x: number; y: number }; target?: { x: number; y: number }; text?: string };
-const HW = 78, HH = 26; // hotspot half-size in source pixels (generous)
+type Step = { img: string; kind: 'click' | 'type' | 'drag' | 'scroll'; label: string; hint: string; hot: { x: number; y: number }; target?: { x: number; y: number }; text?: string; box?: { w: number; h: number } };
+const HW = 60, HH = 20; // default visible hotspot half-size (source px); clicks accepted with a small margin
+const halfW = (st: Step) => (st.box ? st.box.w / 2 : HW); const halfH = (st: Step) => (st.box ? st.box.h / 2 : HH);
 
 export function Cutscene({ id }: { id: string }) {
   const c = (cuts as any)[id] as { title: string; width: number; height: number; steps: Step[]; end: string };
@@ -64,7 +65,8 @@ export function Cutscene({ id }: { id: string }) {
       if (near(p, st.hot, HW, 22)) { setArmed(true); return act.toast({ kind: 'info', title: 'Now drag it', body: 'Drag to the highlighted spot, or click where it should go.' }); }
       return miss(p);
     }
-    if (near(p, st.hot)) { hit(p); if (st.kind === 'type') return setTyper(true); return advance(); }
+    if (st.kind === 'scroll') { hit(p); return advance(); }
+    if (near(p, st.hot, halfW(st) + 16, halfH(st) + 10)) { hit(p); if (st.kind === 'type') return setTyper(true); return advance(); }
     miss(p);
   };
   const acceptType = () => {
@@ -77,7 +79,8 @@ export function Cutscene({ id }: { id: string }) {
   return (<div className="mm-cut" onWheel={() => { if (st?.kind === 'scroll' && !done) { lastAct.current = Date.now(); advance(); } }}>
     <div ref={box} className="stage" style={{ width: S(c.width), height: S(c.height) }} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp}>
       <img src={BASE + img} alt={`${c.title}: ${done ? 'saved' : st.hint}`} />
-      {!done && <div className={`mm-hot ${pulse ? 'pulse' : ''}`} style={{ left: S(st.hot.x - HW), top: S(st.hot.y - HH), width: S(HW * 2), height: S(HH * 2) }} />}
+      {!done && st.kind !== 'scroll' && <div className={`mm-hot ${pulse ? 'pulse' : ''}`} style={{ left: S(st.hot.x - halfW(st)), top: S(st.hot.y - halfH(st)), width: S(halfW(st) * 2), height: S(halfH(st) * 2) }} />}
+      {!done && st.kind === 'scroll' && pulse && <div className="mm-scrollhint">Scroll down ↓</div>}
       {!done && st.kind === 'drag' && st.target && (armed || pulse || ghost) && <div className="mm-hot pulse" style={{ left: S(st.target.x - 90), top: S(st.target.y - 30), width: S(180), height: S(60) }} />}
       {ghost && <div className="mm-ghost" style={{ left: S(ghost.x) + 8, top: S(ghost.y) + 8 }}>{st.label.replace('drag ', '')}</div>}
       {rip && <div key={rip.k} className={`mm-ripple ${rip.ok ? 'ok' : ''}`} style={{ left: S(rip.x), top: S(rip.y) }} />}

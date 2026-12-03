@@ -188,3 +188,5 @@ body { background: var(--page); color: var(--ink); font-family: -apple-system, B
 .mm-gcur.hold { animation: mmPress .9s ease-in-out infinite; }
 @keyframes mmPress { 40% { transform: scale(.88) translate(1px, 1px); } }
 .mm-gclick { position: fixed; width: 34px; height: 34px; margin: -15px 0 0 -15px; border-radius: 50%; border: 3px solid #e8a33d; animation: mmRip 1.2s ease-out infinite; }
+
+.mm-scrollhint { position: absolute; left: 50%; top: 55%; transform: translateX(-50%); background: #0b1f3f; color: #fff; padding: 10px 18px; border-radius: 22px; font-weight: 700; box-shadow: 0 8px 24px rgba(0,0,0,.35); border: 2px solid #e8a33d; animation: mmPulse 1.2s infinite; z-index: 5; pointer-events: none; }
